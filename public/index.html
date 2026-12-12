@@ -1038,7 +1038,7 @@ const WORDS = [
 ["sector",null,"sect","-or","cut + that which","a part or area of something, such as a business area",true],
 ["security","se-","cur","-ity","without care + quality of","the state of being safe and protected",true],
 ["sedative",null,"sed","-ive","sit + tending to","a medicine that makes someone calm or sleepy",true],
-["seduce","se-","duc",null,"apart lead","induce to have sex",false],
+["seduce","se-","duc",null,"apart lead","to lead aside",false],
 ["select","se-","lect",null,"apart choose","to choose something carefully from a group",true],
 ["selection","se-","lect","-ion","apart choose + act of","the act of choosing, or a group of things chosen",true],
 ["sensation",null,"sens","-ion","feel + act of","a feeling in the body, such as warmth or pain",true],
@@ -1185,7 +1185,7 @@ const STORIES=[
 ["⚒️","How Smiths Got Their Name","Long ago people had no last names — you were “John the black” or “Thomas the strong.” Later, jobs became names: John the smith, David the tailor. The jobs disappeared, but the names stuck to their kids forever. Know anyone named Smith?"],
 ["🗓️","Postpone: Time Is a Path","Postpone = post- (after) + pon (place): “place after.” Ancient people imagined time as a road, and delaying something meant picking it up and setting it farther down the path. You still “push back” a meeting the same way!"],
 ["✋","Command: Hand It Over","Command = con- (with) + man (hand) — the same man as in “manual.” Real authority meant getting your hands on the situation. To take command is literally to take it in hand!"],
-["🎯","Accurate Was Done With Care","Accurate comes from Latin accurare, ?to take care of,? built from ad- (to) and cura (care). Work done with great care came to mean work that is precise and correct."],
+["🎯","Accurate Was Done With Care","Accurate comes from Latin accurare, “to take care of,” built from ad- (to) and cura (care). Work done with great care came to mean work that is precise and correct."],
 ["📦","Conclude: Close the Box","Conclude = con- (together) + clud (close/shut). Finishing an argument or story was pictured as shutting a box or closing a door. When you conclude an essay, you’re closing the lid on it!"]
 ];
 let storiesUnlocked=0, correctTotal=0;
@@ -1506,7 +1506,11 @@ function renderDecode(){
   const parts=[["prefix",w[1],PREFIXES],["stem",w[2],STEMS],["suffix",w[3],SUFFIXES]].filter(p=>p[1]);
   const [ptype,pkey,plist]=pick(parts);
   const correct=meaningOf(plist,pkey);
-  const wrongs=shuffle(plist.filter(x=>x[0]!==pkey&&x[1]!==correct)).slice(0,3).map(x=>x[1]);
+  // A wrong answer may not share any sense with the right one (-able "able to (be); giving"
+  // and -ible "able to (be)" would both be right).
+  const senses=m=>m.split(/[;,]/).map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const rightSenses=new Set(senses(correct));
+  const wrongs=shuffle(plist.filter(x=>x[0]!==pkey&&!senses(x[1]).some(t=>rightSenses.has(t)))).slice(0,3).map(x=>x[1]);
   const opts=shuffle([correct,...wrongs]);
   current={w,ptype,pkey,correct};
 

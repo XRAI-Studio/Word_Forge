@@ -55,6 +55,7 @@ test('every word has the 7-field schema and only known parts', () => {
 
 test('the reviewed flag matches docs/vocab-audit.md', () => {
   assert.equal(quarantinedInAudit.size, 25);
+  assert.equal(reviewedInAudit.size, 475);
   for (const w of D.WORDS) {
     if (w[6]) assert.ok(reviewedInAudit.has(w[0]), `${w[0]} is marked reviewed but has no audit entry`);
     else assert.ok(quarantinedInAudit.has(w[0]), `${w[0]} is held back but not listed as quarantined`);
@@ -63,8 +64,25 @@ test('the reviewed flag matches docs/vocab-audit.md', () => {
 
 test('teaching modes draw only reviewed words', () => {
   assert.ok(D.TEACH_WORDS.every((w) => w[6] === true));
-  assert.doesNotMatch(html, /pick\(WORDS\)/);
-  assert.doesNotMatch(html, /return WORDS\.(?:map|filter)\(/);
+  // Outside its own declaration, WORDS may be named only where TEACH_WORDS is built.
+  const words = block('const WORDS = [', '\n];');
+  const uses = html.replace(words, '').match(/(?<![\w.])WORDS\b/g) ?? [];
+  const comments = html.replace(words, '').match(/stay in WORDS for reference/g) ?? [];
+  assert.equal(uses.length - comments.length, 1, 'WORDS is used outside the TEACH_WORDS line');
+  assert.match(html, /const TEACH_WORDS = WORDS\.filter\(w=>w\[6\]===true\);/);
+});
+
+test('held-back words keep kid-safe text', () => {
+  assert.equal(wordsByKey.get('seduce')[5], 'to lead aside');
+  assert.ok(!D.TEACH_WORDS.some((w) => w[0] === 'seduce'));
+});
+
+test('part meanings are safe inside the Decode onclick handler and the inline script', () => {
+  for (const part of [...D.PREFIXES, ...D.STEMS, ...D.SUFFIXES]) {
+    assert.doesNotMatch(part[1], /["'\\<>&`]/, `${part[0]} meaning has a character the handler does not escape`);
+  }
+  assert.doesNotMatch(source, /<\/script|<!--/i);
+  assert.doesNotMatch(source, /\?\w|[,;]\?/, 'a lost character shows as ?');
 });
 
 test('every Aha! fact belongs to a word', () => {
