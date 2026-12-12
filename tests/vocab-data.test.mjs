@@ -23,8 +23,9 @@ const source = [
   block('const STORIES=[', '\n];'),
   block('const AHA={', '\n};'),
   block('const FAMILY_NOTES={', '\n};'),
+  block('function decodeSenses(m){', '\n}'),
 ].join('\n');
-const D = new Function(`${source}\nreturn { PREFIXES, SUFFIXES, STEMS, WORDS, TEACH_WORDS, STORIES, AHA, FAMILY_NOTES };`)();
+const D = new Function(`${source}\nreturn { PREFIXES, SUFFIXES, STEMS, WORDS, TEACH_WORDS, STORIES, AHA, FAMILY_NOTES, decodeSenses };`)();
 
 const wordsByKey = new Map(D.WORDS.map((w) => [w[0], w]));
 const keys = (list) => new Set(list.map((x) => x[0]));
@@ -94,4 +95,21 @@ test('the old false etymologies are gone', () => {
   assert.deepEqual(wordsByKey.get('version').slice(1, 4), [null, 'vert', '-ion']);
   const text = JSON.stringify([D.WORDS, D.STORIES, D.AHA, D.FAMILY_NOTES]);
   assert.doesNotMatch(text, /run to/);
+});
+
+test('Decode always has three distinct wrong answers that share no sense with the right one', () => {
+  const lists = { 1: D.PREFIXES, 2: D.STEMS, 3: D.SUFFIXES };
+  for (const w of D.TEACH_WORDS) {
+    for (const i of [1, 2, 3]) {
+      if (!w[i]) continue;
+      const list = lists[i];
+      const right = list.find((x) => x[0] === w[i])[1];
+      const rightSenses = new Set(D.decodeSenses(right));
+      const wrong = new Set(list.filter((x) => x[0] !== w[i] && !D.decodeSenses(x[1]).some((t) => rightSenses.has(t))).map((x) => x[1]));
+      assert.ok(wrong.size >= 3, `${w[i]} has only ${wrong.size} wrong answers`);
+    }
+  }
+  assert.deepEqual(D.decodeSenses('state or quality of'), ['state', 'quality']);
+  assert.deepEqual(D.decodeSenses('action or result of'), ['act', 'result']);
+  assert.deepEqual(D.decodeSenses('backward'), ['back']);
 });

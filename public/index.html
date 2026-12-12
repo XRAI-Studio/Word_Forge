@@ -1500,6 +1500,14 @@ function markResult(ok){
 }
 
 /* ============ DECODE MODE ============ */
+/* The plain senses in a part's meaning, so a wrong answer never shares one with the right
+   answer: "state or quality of" gives "state" and "quality"; "action or result of" gives
+   "act" and "result"; "backward" gives "back". */
+function decodeSenses(m){
+  return m.toLowerCase().split(/[;,]|\bor\b/)
+    .map(x=>x.replace(/\(.*?\)/g,"").replace(/\s+(of|from)\s*$/,"").replace(/\baction\b/,"act").replace(/ward$/,"").trim())
+    .filter(Boolean);
+}
 function renderDecode(){
   const w=pick(TEACH_WORDS);
   // choose which part to quiz: prefix, stem, or suffix (if present)
@@ -1508,9 +1516,8 @@ function renderDecode(){
   const correct=meaningOf(plist,pkey);
   // A wrong answer may not share any sense with the right one (-able "able to (be); giving"
   // and -ible "able to (be)" would both be right).
-  const senses=m=>m.split(/[;,]/).map(x=>x.trim().toLowerCase()).filter(Boolean);
-  const rightSenses=new Set(senses(correct));
-  const wrongs=shuffle(plist.filter(x=>x[0]!==pkey&&!senses(x[1]).some(t=>rightSenses.has(t)))).slice(0,3).map(x=>x[1]);
+  const rightSenses=new Set(decodeSenses(correct));
+  const wrongs=[...new Set(shuffle(plist.filter(x=>x[0]!==pkey&&!decodeSenses(x[1]).some(t=>rightSenses.has(t)))).map(x=>x[1]))].slice(0,3);
   const opts=shuffle([correct,...wrongs]);
   current={w,ptype,pkey,correct};
 
