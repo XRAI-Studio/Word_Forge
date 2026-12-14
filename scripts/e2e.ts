@@ -172,7 +172,8 @@ type Win = Window & {
 // Top-level `let` bindings of the game's classic script, visible to evaluated code by name.
 declare const current: { w: string[] };
 declare const forgePicks: { prefix: string | null; stem: string | null; suffix: string | null };
-declare const WORDS: Array<Array<string | null>>;
+declare const WORDS: Array<Array<string | boolean | null>>;
+declare const TEACH_WORDS: Array<Array<string | boolean | null>>;
 declare const PRAISE: string[];
 declare const fcDeck: string[][];
 declare const PREFIXES: string[][];
@@ -523,9 +524,9 @@ async function phonePass(browser: Awaited<ReturnType<typeof chromium.launch>>, b
         const bad: string[] = [];
         const orig = Math.random;
         const g = window as unknown as { renderForge: () => void; renderBank: () => void };
-        for (let i = 0; i < WORDS.length; i++) {
+        for (let i = 0; i < TEACH_WORDS.length; i++) {
           let first = true;
-          Math.random = () => { if (first) { first = false; return (i + 0.5) / WORDS.length; } return orig(); };
+          Math.random = () => { if (first) { first = false; return (i + 0.5) / TEACH_WORDS.length; } return orig(); };
           g.renderForge();
           Math.random = orig;
           const w = current.w;
@@ -541,7 +542,7 @@ async function phonePass(browser: Awaited<ReturnType<typeof chromium.launch>>, b
         }
         forgePicks.prefix = forgePicks.stem = forgePicks.suffix = null;
         g.renderBank();
-        return { bad, n: WORDS.length };
+        return { bad, n: TEACH_WORDS.length };
       });
       expectEq(forgeBad.bad.length, 0, `${theme} forge: slots on one line for every word (failed: ${forgeBad.bad.join(", ")})`);
       await sizes(".prompt-label", 16, null, "forge prompt");
@@ -575,9 +576,9 @@ async function phonePass(browser: Awaited<ReturnType<typeof chromium.launch>>, b
         const bad: string[] = [];
         const orig = Math.random;
         const g = window as unknown as { renderDecode: () => void };
-        for (let i = 0; i < WORDS.length; i++) {
+        for (let i = 0; i < TEACH_WORDS.length; i++) {
           let first = true;
-          Math.random = () => { if (first) { first = false; return (i + 0.5) / WORDS.length; } return orig(); };
+          Math.random = () => { if (first) { first = false; return (i + 0.5) / TEACH_WORDS.length; } return orig(); };
           g.renderDecode();
           Math.random = orig;
           const big = document.querySelector<HTMLElement>(".bigword")!;
@@ -781,9 +782,10 @@ async function gameInDevelopmentMode() {
     log(`dev: tile save "4 words forged · 1 of 18 stories"; local progress in this session's own entry (wordforge:sync:dev:<session>)`);
 
     const seduce = await page.evaluate(() => WORDS.find((w) => w[0] === "seduce"));
-    expectEq(seduce?.[4], "lead apart", "seduce literal sense");
+    expectEq(seduce?.[4], "apart lead", "seduce literal sense");
     expectEq(seduce?.[5], "to lead aside", "seduce definition");
-    log('dev: seduce reads "to lead aside"');
+    expectEq(await page.evaluate(() => TEACH_WORDS.some((w) => w[0] === "seduce")), false, "seduce is held back from teaching");
+    log('dev: seduce reads "to lead aside" and is not taught');
 
     // Decode: a correct answer shows uplifting praise from the list, never the same twice running.
     // Story cards (one per three correct answers) open ~0.9 s after the answer and cover the

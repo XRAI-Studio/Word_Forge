@@ -41,13 +41,15 @@ Read Words.
 - **🔨 Forge**: build a word from color-coded snap-blocks to match a definition
 - **🔍 Decode**: pick the meaning of a highlighted word part
 - **📚 Lexicon**: searchable reference of all 182 parts, with tappable prefix "family story" journeys
-- **⚡ Flashcards**: flip-cards for prefixes, stems, suffixes, or all 500 words
+- **⚡ Flashcards**: flip-cards for prefixes, stems, suffixes, or the 475 reviewed words
 - **📖 Stories**: word-history stories unlock every 3 correct answers
 
 ## Content
 - 25 prefixes, 25 suffixes, 132 stems
-- 500 real English words, each validated against WordNet with real definitions
-- 49 "Aha!" etymology facts + 18 unlockable history stories
+- 500 real English words. 475 are reviewed against Wiktionary or the Online Etymology
+  Dictionary and are taught; 25 are held back because their breakdown is folk etymology or
+  the word doesn't suit the class. Sources and reasons are in `docs/vocab-audit.md`
+- 107 "Aha!" etymology facts + 18 unlockable history stories
 
 ## Progress and XP
 
@@ -114,7 +116,9 @@ stored state in memory); the e2e reads them.
 - `public/manifest.webmanifest`, `public/sw.js`, `public/sw-policy.js`, `public/icons/`,
   `public/fonts/`: the installable/offline layer
 - `public/kit.js`: the portal kit wrapper (mock on localhost)
-- `word-forge-500-words.md`: full word list with breakdowns (not served)
+- `word-forge-500-words.md`: the original word list with breakdowns (not served; superseded
+  by the reviewed data in `public/index.html`)
+- `docs/vocab-audit.md`: which words are reviewed, their sources, and which are held back
 - `Interesting Word Etymology Stories for Educational Games.md`: source research for the
   story content (not served)
 - `macscott.json`: manifest that publishes the game to the MacScott showcase
