@@ -38,17 +38,46 @@ and other browsers may keep the old label until the app is reinstalled. Reinstal
 Read Words.
 
 ## Modes
-- **🔨 Forge**: build a word from color-coded snap-blocks to match a definition
+
+The game opens on a **menu** with two groups, Play (Forge, Decode) and Look things up
+(Lexicon, Flashcards, Stories). A lesson shows only its own controls: a Menu button, the
+round and the score.
+
+- **🔨 Forge**: build the word that matches a definition, one part at a time. Each mould says
+  what it needs, its three tiles are the only choice on screen, and the strike joins the
+  parts into the word as it is really spelled (`ad-` + `cap` + `-able` = ac·cept·able)
 - **🔍 Decode**: pick the meaning of a highlighted word part
-- **📚 Lexicon**: searchable reference of all 182 parts, with tappable prefix "family story" journeys
-- **⚡ Flashcards**: flip-cards for prefixes, stems, suffixes, or the 475 reviewed words
+- **📚 Lexicon**: searchable reference of all 331 parts, with tappable prefix "family story" journeys
+- **⚡ Flashcards**: flip-cards for prefixes, stems, suffixes, or the 1,000 taught words
 - **📖 Stories**: word-history stories unlock every 3 correct answers
 
 ## Content
-- 25 prefixes, 25 suffixes, 132 stems
-- 500 real English words. 475 are reviewed against Wiktionary or the Online Etymology
-  Dictionary and are taught; 25 are held back because their breakdown is folk etymology or
-  the word doesn't suit the class. Sources and reasons are in `docs/vocab-audit.md`
+- 52 prefixes, 38 suffixes, 241 stems
+- 1,000 taught words, shared by Forge, Decode and the word flashcards, and 21 held back
+  because their breakdown is not sound or the word doesn't suit the class. Each taught word
+  is checked against a dictionary with etymologies; sources and reasons are in
+  `docs/vocab-audit.md`. `docs/word-reserve.json` holds 415 spare words that passed the
+  source check but not yet the second reading
+
+### How the pieces fit together
+
+`PREFIXES`, `STEMS` and `SUFFIXES` (the lexicon) hold each part once: `[key, meaning,
+example, spellings]`. `WORDS` holds one row per word and names its parts by key:
+
+```
+["acceptable","ad-","cap","-able","to + take + able to be","good enough to be accepted; satisfactory",true,"ac|cept|able","good enough to take to yourself"]
+ word         prefix stem  suffix  one meaning per part     definition                                reviewed split          the step from parts to meaning
+```
+
+Every mode reads those lists, so **to add a word**, add its row (and any new part or
+spelling to the lexicon) and its entry in `docs/vocab-audit.md`; Forge, Decode, the
+flashcards and the counts pick it up. `tests/vocab-data.test.mjs` checks that the split
+spells the word, that every part and spelling is in the lexicon, and that wrong choices
+never share a meaning with the right one.
+
+Forge and Decode each deal every taught word once before any repeats. The words already
+graded are kept per learner on the device (`wordforge:seen:<mode>:<userId>`); losing that
+list only means an earlier repeat.
 - 107 "Aha!" etymology facts + 18 unlockable history stories
 
 ## Progress and XP
@@ -118,6 +147,7 @@ stored state in memory); the e2e reads them.
 - `public/kit.js`: the portal kit wrapper (mock on localhost)
 - `word-forge-500-words.md`: the original word list with breakdowns (not served; superseded
   by the reviewed data in `public/index.html`)
+- `docs/word-reserve.json`: spare words with their breakdown, not in the game yet (not served)
 - `docs/vocab-audit.md`: which words are reviewed, their sources, and which are held back
 - `Interesting Word Etymology Stories for Educational Games.md`: source research for the
   story content (not served)

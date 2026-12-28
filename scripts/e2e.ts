@@ -24,7 +24,8 @@
  *      reopened with its kit offline shows the total from its local synced state.
  *      Then a phone
  *      pass: 375 x 667 in the light and dark themes (portal cookie ts_theme) with layout,
- *      font-size and tap-target checks on every tab and on the not-found page; screenshots
+ *      font-size and tap-target checks on the menu, every mode (each of the taught words in
+ *      Forge, before, during and after the strike, and in Decode) and the not-found page; screenshots
  *      go to E2E_SHOT_DIR (default: the OS temp directory), not the repository.
  *
  *   npm run e2e            (needs `npx playwright install chromium` once)
@@ -168,19 +169,22 @@ type Win = Window & {
   checkForge?: () => void;
   maybeUnlockStory?: () => void;
   setMode?: (m: string) => void;
+  renderForge?: (w?: Word) => void;
+  renderDecode?: (w?: Word) => void;
 };
+type Word = Array<string | boolean | null>;
 // Top-level `let` bindings of the game's classic script, visible to evaluated code by name.
-declare const current: { w: string[] };
+declare const current: { w: string[]; parts: Array<{ type: "prefix" | "stem" | "suffix"; key: string }>; bank: Record<string, string[]>; step: string | null };
 declare const forgePicks: { prefix: string | null; stem: string | null; suffix: string | null };
-declare const WORDS: Array<Array<string | boolean | null>>;
-declare const TEACH_WORDS: Array<Array<string | boolean | null>>;
+declare const WORDS: Word[];
+declare const TEACH_WORDS: Word[];
 declare const PRAISE: string[];
 declare const fcDeck: string[][];
-declare const PREFIXES: string[][];
-declare const STEMS: string[][];
-declare const SUFFIXES: string[][];
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- assigned in page.evaluate (the game's own binding)
+/* eslint-disable @typescript-eslint/no-unused-vars -- assigned in page.evaluate (the game's own bindings) */
 declare let fcIdx: number;
+declare let answered: boolean;
+declare let round: number;
+/* eslint-enable @typescript-eslint/no-unused-vars */
 
 async function awards(page: Page): Promise<Award[]> {
   return page.evaluate(() => (window as unknown as Win).__kitAwards ?? []);
@@ -250,7 +254,7 @@ async function leaveDuringDelayedFirstLoad(browser: Awaited<ReturnType<typeof ch
     const stored = await page.evaluate(() => ({ legacy: localStorage.getItem("wordforge:progress"), scoped: localStorage.getItem("wordforge:progress:dev") }));
     expectEq(stored.legacy, null, "the legacy record was claimed and removed");
     expectEq(stored.scoped, JSON.stringify({ storiesUnlocked: 1, correctTotal: 4 }), "the learner's scoped record holds it");
-    expectEq(await page.locator("#story-count").textContent(), "(1)", "the claimed story count shows");
+    expectEq(await page.locator("#story-count").textContent(), "1 of 18 unlocked", "the claimed story count shows on the menu");
     expectEq(recorded.length, 0, "no save while the first load is still out");
     const left = page.waitForURL(HOME_ROOM, { timeout: 10_000 });
     await page.getByRole("button", { name: "Return to Home Room", exact: true }).click();
@@ -402,7 +406,7 @@ async function crossDeviceSync(browser: Awaited<ReturnType<typeof chromium.launc
     await pc.reload({ waitUntil: "load" });
     await started(pc);
     expectEq(await total(pc), 3, "reopened offline, the pc shows its local total");
-    expectEq(await pc.locator("#story-count").textContent(), "(1)", "and the story it unlocks");
+    expectEq(await pc.locator("#story-count").textContent(), "1 of 18 unlocked", "and the story it unlocks");
     const entries = await pc.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("wordforge:sync:dev:")).sort());
     expectEq(entries.includes("wordforge:sync:dev:legacy"), true, `the one-time legacy baseline entry is kept (${entries.join(", ")})`);
     log("dev (two contexts): reopened with the kit offline, the pc shows 3 from its local synced state");
@@ -430,8 +434,12 @@ async function homeRoomButton(page: Page) {
   await page.waitForTimeout(1200);
   await page.evaluate(() => document.querySelectorAll(".story-overlay").forEach((o) => o.remove()));
 
-  // A fresh Forge round, then one tile snapped into a slot: a half-built word.
-  await page.evaluate(() => (window as unknown as Win).setMode!("forge"));
+  // A fresh Forge word, then one tile snapped into a mould: a half-built word.
+  await page.evaluate(() => {
+    const w = window as unknown as Win;
+    w.setMode!("forge");
+    w.renderForge!(TEACH_WORDS.find((x) => x[0] === "transportation")!);
+  });
   await page.locator("#bank .tile").first().click();
 
   const dialog = page.getByRole("dialog");
@@ -455,7 +463,9 @@ async function homeRoomButton(page: Page) {
   expectEq(await page.locator("#stick .slot.filled").count(), 1, "staying keeps the half-built word");
   log("dev: a half-built word opens the leave dialog; Escape and Stay keep the learner here");
 
-  // Clear the word: now the button goes home, with no beforeunload prompt on the way.
+  // Fill the other moulds and clear the word: now the button goes home, with no
+  // beforeunload prompt on the way.
+  for (let i = 0; i < 2; i++) await page.locator("#bank .tile").first().click();
   await page.getByRole("button", { name: "Clear", exact: true }).click();
   const prompts: string[] = [];
   page.on("dialog", (d) => {
@@ -472,8 +482,8 @@ async function homeRoomButton(page: Page) {
 /**
  * Phone pass (class standard §6.4): 375 × 667 in both themes, the theme chosen by the
  * portal's `ts_theme` cookie on this origin. Asserts the head script's data-theme, no
- * sideways page scroll on every tab, reading text ≥ 16 px and primary controls ≥ 44 × 44
- * on the named selectors (tabs, answer choices, flashcard faces), the three snap slots on
+ * sideways page scroll in any mode, reading text ≥ 16 px and primary controls ≥ 44 × 44
+ * on the named selectors (menu, tiles, answer choices, flashcard faces), the moulds and the forged word on
  * one line for every word in the data, the big word inside its card for every word, and the
  * flashcard faces sharing one grid cell that grows to fit the longest definition and literal
  * meaning. Then the not-found page. Screenshots go to E2E_SHOT_DIR (default: the OS temp
@@ -486,6 +496,7 @@ async function phonePass(browser: Awaited<ReturnType<typeof chromium.launch>>, b
     const context = await browser.newContext({ viewport: { width: 375, height: 667 } });
     try {
       await context.addCookies([{ name: "ts_theme", value: theme, url: base }]);
+      await context.addInitScript({ content: "window.__name = window.__name || ((f) => f);" }); // see crossDeviceSync
       const page = await context.newPage();
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -515,55 +526,88 @@ async function phonePass(browser: Awaited<ReturnType<typeof chromium.launch>>, b
       await page.goto(`${base}/`, { waitUntil: "load" });
       await page.waitForFunction(() => typeof (window as unknown as Win).__wfAward === "function", null, { timeout: 30_000 });
       await themeIs("game");
+      await noOverflow("menu");
+      await sizes(".menu-card", 16, 44, "menu");
+      await shot("menu");
+      await page.locator("#menu-forge").click();
+      // A word with several parts: a single-part word has no "Part 1 of 3" line.
+      await page.evaluate(() => (window as unknown as Win).renderForge!(TEACH_WORDS.find((x) => x[0] === "acceptable")!));
       await noOverflow("forge");
-      await sizes("nav button", 16, 44, "tabs");
-      await sizes(".btn", 16, 44, "forge buttons");
+      await sizes(".menu-btn", 16, 44, "menu button");
+      await sizes(".tile", 16, 44, "forge tiles");
+      await sizes(".prompt-label", 16, null, "forge prompt");
+      await sizes(".step", 16, null, "forge question");
+      await sizes(".step .count", 13, null, "forge step count");
+      await sizes(".slot .sneed", 16, 0, "forge mould meanings");
 
-      // Forge: every word in the data, built in full, keeps its slots on one line.
+      // Forge: every word in the data, before, during and after the strike, keeps its moulds
+      // on one line and its text inside them.
       const forgeBad = await page.evaluate(() => {
         const bad: string[] = [];
-        const orig = Math.random;
-        const g = window as unknown as { renderForge: () => void; renderBank: () => void };
-        for (let i = 0; i < TEACH_WORDS.length; i++) {
-          let first = true;
-          Math.random = () => { if (first) { first = false; return (i + 0.5) / TEACH_WORDS.length; } return orig(); };
-          g.renderForge();
-          Math.random = orig;
-          const w = current.w;
-          forgePicks.prefix = w[1] || null;
-          forgePicks.stem = w[2];
-          forgePicks.suffix = w[3] || null;
-          g.renderBank();
-          const slots = [...document.querySelectorAll<HTMLElement>("#stick .slot")];
-          const tops = new Set(slots.map((s) => Math.round(s.getBoundingClientRect().top)));
+        const g = window as unknown as { renderForge: (w: unknown) => void; renderBank: () => void; checkForge: () => void };
+        const muted = window as unknown as { __wfAnswer?: unknown; __wfAward?: unknown };
+        const [answer, award] = [muted.__wfAnswer, muted.__wfAward];
+        muted.__wfAnswer = muted.__wfAward = undefined;
+        const wide = (e: Element) => e.scrollWidth > e.clientWidth;
+        const pageWide = () => document.documentElement.scrollWidth > window.innerWidth;
+        for (const w of TEACH_WORDS) {
+          answered = false;
+          round = 0;
+          g.renderForge(w);
+          const oneLine = (sel: string) => {
+            const els = [...document.querySelectorAll<HTMLElement>(sel)];
+            return new Set(els.map((s) => Math.round(s.getBoundingClientRect().top))).size === 1 && !els.some(wide);
+          };
           const stick = document.getElementById("stick")!;
-          if (tops.size !== 1 || slots.some((s) => s.scrollWidth > s.clientWidth) || stick.scrollWidth > stick.clientWidth
-            || document.documentElement.scrollWidth > window.innerWidth) bad.push(String(w[0]));
+          if (!oneLine("#stick .slot") || wide(stick) || pageWide()) bad.push(`${w[0]} (empty)`);
+          if (wide(document.getElementById("bank")!) || [...document.querySelectorAll("#bank .tile")].some(wide)) bad.push(`${w[0]} (tiles)`);
+          for (const p of current.parts) forgePicks[p.type] = p.key;
+          current.step = null;
+          g.renderBank();
+          // The snap-in animation scales a mould, so the lines are compared without it.
+          document.querySelectorAll<HTMLElement>("#stick .slot").forEach((s) => { s.style.animation = "none"; });
+          if (!oneLine("#stick .slot") || wide(stick) || pageWide()) bad.push(`${w[0]} (filled)`);
+          // Struck with a wrong part, so no story opens; the forged word looks the same.
+          forgePicks[current.parts[0].type] = current.bank[current.parts[0].type].find((k) => k !== current.parts[0].key)!;
+          g.checkForge();
+          document.querySelectorAll<HTMLElement>(".forged, .forged *").forEach((s) => { s.style.animation = "none"; });
+          const box = stick.getBoundingClientRect(), word = document.querySelector(".forged")!.getBoundingClientRect();
+          if (!oneLine(".forged .piece") || word.left < box.left || word.right > box.right || wide(stick) || pageWide()) bad.push(`${w[0]} (forged)`);
         }
-        forgePicks.prefix = forgePicks.stem = forgePicks.suffix = null;
-        g.renderBank();
+        [muted.__wfAnswer, muted.__wfAward] = [answer, award];
+        (window as unknown as Win).setMode!("forge");
         return { bad, n: TEACH_WORDS.length };
       });
-      expectEq(forgeBad.bad.length, 0, `${theme} forge: slots on one line for every word (failed: ${forgeBad.bad.join(", ")})`);
-      await sizes(".prompt-label", 16, null, "forge prompt");
-      await sizes(".tile small", 16, null, "forge tile meanings");
+      expectEq(forgeBad.bad.length, 0, `${theme} forge: moulds on one line for every word (failed: ${forgeBad.bad.join(", ")})`);
       await shot("forge");
-      // Every word part in the data as a tile (the word-part definitions are reading text):
-      // each fits its tile and the bank, at 16 px.
-      const tileBad = await page.evaluate(() => {
-        const bank = document.getElementById("bank")!;
-        const saved = bank.innerHTML;
-        const lists: Array<[string, string[][]]> = [["prefix", PREFIXES], ["stem", STEMS], ["suffix", SUFFIXES]];
-        bank.innerHTML = lists.flatMap(([t, l]) => l.map((x) => `<button class="tile tile-${t}">${x[0]}<small>${x[1]}</small></button>`)).join("");
-        const bad = [...bank.querySelectorAll<HTMLElement>(".tile")]
-          .filter((b) => b.scrollWidth > b.clientWidth || parseFloat(getComputedStyle(b.querySelector("small")!).fontSize) < 16)
-          .map((b) => b.textContent ?? "");
-        if (bank.scrollWidth > bank.clientWidth || document.documentElement.scrollWidth > window.innerWidth) bad.push("(bank overflows)");
-        const n = bank.children.length;
-        bank.innerHTML = saved;
-        return { bad, n };
+      // The last step and the finished word, by hand.
+      await page.evaluate(() => (window as unknown as Win).renderForge!(TEACH_WORDS.find((x) => x[0] === "transportation")!));
+      for (const key of ["trans-", "port", "-ion"]) await page.locator("#bank .tile").getByText(key, { exact: true }).click();
+      await sizes(".btn", 16, 44, "forge buttons");
+      await sizes(".slot .shas", 16, 0, "forge part meanings");
+      await page.waitForTimeout(500);
+      await shot("forge-ready");
+      await page.locator("#strike").click();
+      await page.waitForTimeout(1600);
+      await sizes(".forged .gloss", 16, null, "forged part meanings");
+      await sizes(".how dd", 16, null, "how the word is built");
+      await sizes(".how dt", 13, null, "how the word is built, labels");
+      await noOverflow("forged word");
+      await shot("forge-done");
+      // With reduced motion the animations never run: the finished word must already read right.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      const still = await page.evaluate(() => {
+        answered = false;
+        const g = window as unknown as Win;
+        g.renderForge!(TEACH_WORDS.find((x) => x[0] === "acceptable")!);
+        for (const p of current.parts) forgePicks[p.type] = p.key;
+        g.checkForge!();
+        const seen = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].filter((e) => getComputedStyle(e).opacity !== "0").map((e) => e.textContent);
+        return { word: seen(".forged .face span").join(""), hammer: seen(".hammer").length };
       });
-      expectEq(tileBad.bad.length, 0, `${theme} forge: every part tile fits at 16 px (failed: ${tileBad.bad.join(", ")})`);
+      expectEq(still.word, "acceptable", `${theme} reduced motion: only the real spelling shows`);
+      expectEq(still.hammer, 0, `${theme} reduced motion: no hammer left over the word`);
+      await page.emulateMedia({ reducedMotion: null });
 
       // Decode: answer choices and the big word, for every word in the data.
       await page.evaluate(() => (window as unknown as Win).setMode!("decode"));
@@ -574,15 +618,10 @@ async function phonePass(browser: Awaited<ReturnType<typeof chromium.launch>>, b
       await sizes(".prompt-label", 16, null, "decode question");
       const decodeBad = await page.evaluate(() => {
         const bad: string[] = [];
-        const orig = Math.random;
-        const g = window as unknown as { renderDecode: () => void };
-        for (let i = 0; i < TEACH_WORDS.length; i++) {
-          let first = true;
-          Math.random = () => { if (first) { first = false; return (i + 0.5) / TEACH_WORDS.length; } return orig(); };
-          g.renderDecode();
-          Math.random = orig;
+        for (const w of TEACH_WORDS) {
+          (window as unknown as Win).renderDecode!(w);
           const big = document.querySelector<HTMLElement>(".bigword")!;
-          if (big.scrollWidth > big.clientWidth || document.documentElement.scrollWidth > window.innerWidth) bad.push(String(current.w[0]));
+          if (big.scrollWidth > big.clientWidth || document.documentElement.scrollWidth > window.innerWidth) bad.push(String(w[0]));
         }
         return bad;
       });
@@ -697,7 +736,7 @@ async function phonePass(browser: Awaited<ReturnType<typeof chromium.launch>>, b
       await themeIs("not-found page");
       await noOverflow("not-found page");
       await shot("not-found");
-      log(`dev: phone 375x667 ${theme}: data-theme, no sideways scroll, tabs/choices/buttons >= 44 px, reading text >= 16 px (incl. lexicon examples and every family), slots on one line for ${forgeBad.n} words, flashcard faces share a grid cell; not-found page themed`);
+      log(`dev: phone 375x667 ${theme}: data-theme, no sideways scroll, menu/tiles/choices/buttons >= 44 px, reading text >= 16 px (incl. lexicon examples and every family), moulds and forged word on one line for ${forgeBad.n} words, flashcard faces share a grid cell; not-found page themed`);
     } finally {
       await context.close();
     }
@@ -721,7 +760,16 @@ async function gameInDevelopmentMode() {
     expectEq(await page.locator('link[rel="manifest"]').getAttribute("crossorigin"), "use-credentials", "manifest link credentials");
     await page.waitForFunction(() => typeof (window as unknown as Win).__wfAward === "function", null, { timeout: 30_000 });
     expectEq(await page.locator("#kit-banner").isVisible(), false, "kit banner hidden");
-    expectEq((await page.locator("#stage .card").count()) > 0, true, "the Forge stage rendered a card");
+    // The game opens on the menu; a lesson shows none of the menu's links.
+    expectEq(await page.locator("#stage .menu-card").count(), 5, "the menu offers five modes");
+    expectEq(await page.locator("#lessonbar").isVisible(), false, "no lesson bar on the menu");
+    await page.locator("#menu-forge").click();
+    expectEq(await page.locator("#stage .card").count(), 1, "the Forge rendered its card");
+    expectEq(await page.locator(".menu-card").count(), 0, "a lesson shows no links to the other modes");
+    expectEq(await page.locator("#top").isVisible(), false, "a lesson hides the title and tagline");
+    await page.locator("#menu-btn").click();
+    expectEq(await page.locator("#menu-forge").isVisible(), true, "Menu leads back");
+    await page.locator("#menu-forge").click();
     log("dev: game booted with the mock kit; manifest link carries use-credentials");
 
     // Story unlock: the game's own counter unlocks a story every third correct answer.
@@ -743,17 +791,17 @@ async function gameInDevelopmentMode() {
     log('dev: tile save "3 words forged · 1 of 18 stories"');
     expectEq((await answers(page)).length, 0, "a story unlock is not a graded answer");
 
-    // A correct forge: fill the picks from the current word, then check. `current` and
-    // `forgePicks` are top-level `let` bindings of the classic script (global lexical
-    // scope, not window properties), so they are read as bare identifiers.
-    const expectedWord = await page.evaluate(() => {
-      const word = current.w;
-      forgePicks.prefix = word[1] || null;
-      forgePicks.stem = word[2];
-      forgePicks.suffix = word[3] || null;
-      (window as unknown as Win).checkForge!();
-      return word[0];
-    });
+    // A correct forge, by hand: the right tile for each mould in turn, then the strike.
+    // `current` is a top-level `let` binding of the classic script (global lexical scope,
+    // not a window property), so it is read as a bare identifier.
+    const rightParts = await page.evaluate(() => current.parts.map((p) => p.key));
+    const expectedWord = await page.evaluate(() => current.w[0]);
+    for (const key of rightParts) {
+      expectEq(await page.locator("#bank .tile").count(), 3, "one choice of three tiles at a time");
+      await page.locator("#bank .tile").getByText(key, { exact: true }).click();
+    }
+    await page.locator("#strike").click();
+    expectEq(await page.locator(".forged").getAttribute("aria-label"), expectedWord, "the forged word shows");
     a = await awards(page);
     const forged = a.filter((x) => x.event === "word_forged");
     expectEq(forged.length, 1, "word_forged after a correct forge");
@@ -765,6 +813,7 @@ async function gameInDevelopmentMode() {
     expectEq(ans[0].item, expectedWord, "the forge answer's item is the word");
     expectEq(ans[0].skill, "Forge: build words from parts", "the forge answer's skill");
     expectEq(ans[0].given, ans[0].expected, "a correct forge gave the expected parts");
+    expectEq(ans[0].given, rightParts.join(" + "), "as the learner placed them");
     log(`dev: answer logged ${JSON.stringify(ans[0])}`);
     await lastSaveIs(page, "4 words forged · 1 of 18 stories");
     const kept = await page.evaluate(() => {
@@ -781,6 +830,49 @@ async function gameInDevelopmentMode() {
     expectEq(kept["wordforge:progress"], undefined, "nothing under the legacy key");
     log(`dev: tile save "4 words forged · 1 of 18 stories"; local progress in this session's own entry (wordforge:sync:dev:<session>)`);
 
+    // Story cards (one per three correct answers) open ~0.9 s after the answer and cover the
+    // page; they are closed before the page is clicked again.
+    const closeStories = async () => {
+      await page.waitForTimeout(1200);
+      await page.evaluate(() => document.querySelectorAll(".story-overlay").forEach((o) => o.remove()));
+    };
+    await closeStories();
+
+    // A wrong forge is graded once, from the parts as struck: no award, no progress, and the
+    // correction shown afterwards never reaches the answer log. More strikes change nothing.
+    const missed = await page.evaluate(() => {
+      const w = window as unknown as Win;
+      w.renderForge!(TEACH_WORDS.find((x) => x[0] === "transportation")!);
+      // renderForge is the drawing half of nextRound(); a new word also reopens grading.
+      answered = false;
+      const wrongStem = current.bank.stem.find((k) => k !== "port")!;
+      return { wrongStem, before: correctTotal };
+    });
+    await page.locator("#bank .tile").getByText("trans-", { exact: true }).click();
+    await page.locator("#bank .tile").getByText(missed.wrongStem, { exact: true }).click();
+    await page.locator("#bank .tile").getByText("-ion", { exact: true }).click();
+    await page.locator("#strike").evaluate((b) => {
+      const strike = b as HTMLButtonElement;
+      strike.click();
+      strike.click();
+      strike.click();
+      (window as unknown as Win).checkForge!();
+    });
+    ans = await answers(page);
+    expectEq(ans.length, 2, "a wrong forge is logged once, however often it is struck");
+    expectEq(JSON.stringify(ans[1]), JSON.stringify({
+      correct: false,
+      item: "transportation",
+      skill: "Forge: build words from parts",
+      given: `trans- + ${missed.wrongStem} + -ion`,
+      expected: "trans- + port + -ion",
+    }), "the wrong forge's detail holds the learner's own parts");
+    expectEq((await awards(page)).filter((x) => x.event === "word_forged").length, 1, "a wrong forge earns no award");
+    expectEq(await page.evaluate(() => correctTotal), missed.before, "a wrong forge adds no progress");
+    expectEq(await page.locator(".forged").getAttribute("aria-label"), "transportation", "the correction shows the right word");
+    expectEq(((await page.locator("#how").textContent()) ?? "").includes(`You used ${missed.wrongStem}`), true, "and names the part that did not fit");
+    log(`dev: wrong forge logged once ${JSON.stringify(ans[1])}`);
+
     const seduce = await page.evaluate(() => WORDS.find((w) => w[0] === "seduce"));
     expectEq(seduce?.[4], "apart lead", "seduce literal sense");
     expectEq(seduce?.[5], "to lead aside", "seduce definition");
@@ -788,12 +880,6 @@ async function gameInDevelopmentMode() {
     log('dev: seduce reads "to lead aside" and is not taught');
 
     // Decode: a correct answer shows uplifting praise from the list, never the same twice running.
-    // Story cards (one per three correct answers) open ~0.9 s after the answer and cover the
-    // page; they are closed around this check.
-    const closeStories = async () => {
-      await page.waitForTimeout(1200);
-      await page.evaluate(() => document.querySelectorAll(".story-overlay").forEach((o) => o.remove()));
-    };
     await closeStories();
     await page.evaluate(() => (window as unknown as Win).setMode!("decode"));
     const praiseList = await page.evaluate(() => PRAISE);
@@ -810,8 +896,8 @@ async function gameInDevelopmentMode() {
     expectEq(shown[0] !== shown[1], true, `two correct Decode answers show different praise (${shown.join(" / ")})`);
     log(`dev: Decode praise "${shown[0]}", then "${shown[1]}"`);
     ans = await answers(page);
-    expectEq(ans.length, 3, "two correct Decode answers are logged");
-    for (const x of ans.slice(1)) {
+    expectEq(ans.length, 4, "two correct Decode answers are logged");
+    for (const x of ans.slice(2)) {
       expectEq(x.correct, true, "a correct Decode answer is reported correct");
       expectEq(/^Decode: (prefix|stem|suffix) meanings$/.test(x.skill ?? ""), true, `Decode skill "${x.skill}"`);
       expectEq(x.given, x.expected, "a correct Decode answer gave the expected meaning");
@@ -827,8 +913,8 @@ async function gameInDevelopmentMode() {
     const given = ((await wrongChoice.textContent()) ?? "").trim();
     await wrongChoice.click();
     ans = await answers(page);
-    expectEq(ans.length, 4, "a wrong Decode answer is logged");
-    expectEq(JSON.stringify(ans[3]), JSON.stringify({
+    expectEq(ans.length, 5, "a wrong Decode answer is logged");
+    expectEq(JSON.stringify(ans[4]), JSON.stringify({
       correct: false,
       item: `${asked.word} · ${asked.ptype} ${asked.pkey}`,
       skill: `Decode: ${asked.ptype} meanings`,
@@ -836,10 +922,10 @@ async function gameInDevelopmentMode() {
       expected: asked.correct,
     }), "the wrong Decode answer's detail");
     expectEq((await awards(page)).filter((x) => x.event === "word_forged").length, 3, "a wrong answer earns no XP");
-    log(`dev: wrong answer logged ${JSON.stringify(ans[3])}`);
+    log(`dev: wrong answer logged ${JSON.stringify(ans[4])}`);
 
     // Ungraded actions log nothing: a second click on the answered card, the Forge's
-    // "fill every slot first" nudge, flipping a flashcard, browsing the lexicon and stories.
+    // "put a part in every mould first" nudge, flipping a flashcard, browsing the lexicon and stories.
     await page.evaluate(() => {
       const w = window as unknown as Win & { answerDecode?: (b: Element, v: string) => void; flipCard?: () => void };
       w.answerDecode!(document.querySelector(".choice")!, "again");
@@ -850,7 +936,7 @@ async function gameInDevelopmentMode() {
       w.setMode!("lexicon");
       w.setMode!("stories");
     });
-    expectEq((await answers(page)).length, 4, "ungraded actions log no answer");
+    expectEq((await answers(page)).length, 5, "ungraded actions log no answer");
     log("dev: re-clicks, the empty-slot nudge, flashcards, lexicon and stories log no answer");
 
     await homeRoomButton(page);
