@@ -45,7 +45,7 @@ text is safe for the inline handlers, and a blocklist keeps unsuitable words out
 
 ## 2. Layout: one thing at a time
 
-- **Menu screen** first: "Play" (Forge, Decode) and "Study" (Lexicon, Flashcards, Stories)
+- **Menu screen** first: "Play" (Forge, Decode) and "Look things up" (Lexicon, Flashcards, Stories)
   as two separate groups.
 - **Inside a mode** only a slim bar (Menu, mode name, round, score, streak) and the lesson.
   The five tabs and the tagline are gone from lessons. Return to Home Room stays reachable
@@ -54,8 +54,9 @@ text is safe for the inline handlers, and a blocklist keeps unsuitable words out
 ## 3. Forge
 
 1. **The order**: the definition, alone in its own panel.
-2. **The anvil**: two or three moulds in reading order. Each says what it needs in plain
-   words (`needs: to`), and is empty until filled.
+2. **The anvil**: one to three moulds in reading order (a word such as `estate` or `order` is
+   a stem alone and gets one mould). Each says what it needs in plain words (`to`), and is
+   empty until filled.
 3. **One choice at a time**: only the active mould's three tiles are shown ("Step 1 of 3 ·
    Pick the prefix that means *to*"). Picking moves on to the next empty mould; tapping a
    mould goes back to it. A tile's own meaning shows after it is placed, so the learner can
@@ -65,6 +66,13 @@ text is safe for the inline handlers, and a blocklist keeps unsuitable words out
 5. **How it works panel** after the strike: Parts, then Shape change (only if there is one),
    then Picture, then Today it means. A wrong strike marks which piece was wrong and what it means, then
    shows the right word forged.
+
+**Grading boundary.** The first strike with every mould filled copies the learner's picks,
+grades them once and reports that one answer before anything is animated or corrected. The
+corrected word is drawn from the word row, never written back into the picks, so it cannot
+earn an award, count as progress or change the reported answer; later strikes do nothing.
+The browser test strikes a wrong word several times and checks one logged answer with the
+learner's own parts, no award and an unchanged total.
 
 Distractors never share a sense with the right part (the rule Decode already has).
 Reduced motion skips the animation and shows the end state. Sound as today.

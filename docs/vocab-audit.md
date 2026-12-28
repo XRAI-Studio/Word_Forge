@@ -5,6 +5,10 @@
 > `tests/vocab-data.test.mjs` checks it. The `scripts/review-status.mjs` mentioned below lives
 > in Neology.
 
+Since 2026-12-27 each taught word also carries its real pieces (`ac|cept`) and a short picture line in
+`public/index.html`, and the `literal` there has one meaning per part; the `literal` quoted in the older
+records below is the wording at review time.
+
 Only the entries with a `## word` section below are marked `reviewed:true`. Words listed under **Quarantined** are held back on purpose, with a reason. All other records stay in the runtime lexicon data for preservation, but Forge, Decode, and the word Flashcards deck do not teach them. `node scripts/review-status.mjs` shows current progress.
 
 The first six entries were reviewed on 2026-07-20 against the Online Etymology Dictionary. From 2026-10-07, words are reviewed in stem-family batches against Wiktionary, because Etymonline blocks automated lookups. Each English entry is cited, plus the Latin entry where the English page stops before the root. The quoted phrases come from the fetched page text.
@@ -2052,13 +2056,6 @@ The first six entries were reviewed on 2026-07-20 against the Online Etymology D
 - Review: Confirmed `re-` + `volv` + `-ion`.
 - Reference: Wiktionary, [revolution](https://en.wiktionary.org/wiki/revolution#English) — from Late Latin *revolūtiō* "the act of revolving; revolution", from *revolvō* "roll back, revolve".
 
-## revolver
-
-- Record: `{prefix:"re-", stem:"volv", suffix:"-er", literal:"back roll + that which", definition:"a type of handgun with a turning cylinder that holds bullets"}`
-- Review: Confirmed as *revolve* + *-er*.
-- Reference: Wiktionary, [revolver](https://en.wiktionary.org/wiki/revolver#English) — from *revolve* + *-er* (agent noun).
-- Reference: Wiktionary (Latin), [revolvo](https://en.wiktionary.org/wiki/revolvo#Latin) — *revolvō* = *re-* "back, again" + *volvō* "roll".
-
 ## general
 
 - Record: `{prefix:null, stem:"gen", suffix:"-al", literal:"kind + relating to", definition:"about most people or things, not specific details; also, a top army officer"}`
@@ -2531,13 +2528,6 @@ The first six entries were reviewed on 2026-07-20 against the Online Etymology D
 - Review: Confirmed `dis-` + `trib` + `-ion`.
 - Reference: Wiktionary, [distribution](https://en.wiktionary.org/wiki/distribution#English) — from Latin *distributio*, from *distribuere* "to distribute", from *dis-* "apart" + *tribuere* "to assign, allot".
 
-## corporal
-
-- Record: `{prefix:null, stem:"corp", suffix:"-al", literal:"body + relating to", definition:"relating to the body"}`
-- Review: Confirmed `corp` + `-al` for the adjective (Latin *corporālis*). The military rank *corporal* is a separate word with a different origin and is not taught here.
-- Reference: Wiktionary, [corporal](https://en.wiktionary.org/wiki/corporal#English) — from Latin *corporālis*, from *corpus* "body".
-- Reference: Wiktionary (Latin), [corporalis](https://en.wiktionary.org/wiki/corporalis#Latin) — *corporālis* = *corpus* + *-ālis*.
-
 ## corporate
 
 - Record: `{prefix:null, stem:"corp", suffix:"-ate", literal:"body + having", definition:"relating to a large company"}`
@@ -2834,12 +2824,6 @@ The first six entries were reviewed on 2026-07-20 against the Online Etymology D
 - Reference: Wiktionary, [extortion](https://en.wiktionary.org/wiki/extortion#English) — from Late Latin *extortiō*, from *extorqueō*; *extort* + *-ion*.
 - Reference: Wiktionary (Latin), [extorqueo](https://en.wiktionary.org/wiki/extorqueo#Latin) — *extorqueō* = *ex-* + *torqueō* "twist, wrench".
 
-## torture
-
-- Record: `{prefix:null, stem:"tort", suffix:"-ure", literal:"twist + process of", definition:"causing great pain to someone on purpose"}`
-- Review: Confirmed `tort` + `-ure` (Late Latin *tortūra* "a twisting").
-- Reference: Wiktionary, [torture](https://en.wiktionary.org/wiki/torture#English) — from Late Latin *tortūra* "a twisting, writhing, of bodily pain".
-
 ## fracture
 
 - Record: `{prefix:null, stem:"fract", suffix:"-ure", literal:"break + result of", definition:"a crack or break, especially in a bone"}`
@@ -3122,6 +3106,2654 @@ Every reviewed entry is checked word by word against its cited reference; nothin
 - 2026-10-07: all 500 words resolved in 16 stem-family batches (475 reviewed, 25 quarantined), each independently approved by Codex. Literals rewritten to read in word-part order at the owner's request.
 - 2026-10-07: owner spot-check approved for batch 1 (conduct, reception, perception) and batches 2–16 (a random sample of about three words per batch, shown with the word-part-order literals), plus the restored *percent*.
 
+### Words added 2026-12-27
+
+The entries below were added when the shared list grew to 1,000 taught words. Each split was
+checked against the etymology in Webster's Revised Unabridged Dictionary (1913, public domain),
+the Online Etymology Dictionary or, where noted, the Etymological Wordnet and MorphoLex.
+"Entry" names the related headword whose etymology carries the root. Seven of them (comply, currency, emergency, gratitude, solitude, supply, tendency) were
+held back before only because the lexicon lacked the right part; it has it now.
+
+## abbreviate
+
+- Record: `ab|brevi|ate` = ad- + brev + -ate; literal "to + short + to make"; definition "to make a word or phrase shorter"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. abbreviatus, p.p. of abbreviare; ad + breviare to shorten, fr. brevis short. See Abridge.
+
+## abrupt
+
+- Record: `ab|rupt` = ab- + rupt; literal "away from + break"; definition "sudden and unexpected"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. abruptus, p. p. of abrumpere to break off; ab + rumpere to break. See Rupture.
+
+## abstract
+
+- Record: `abs|tract` = ab- + tract; literal "away from + pull"; definition "about ideas instead of real objects"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. abstractus, p. p. of abstrahere to draw from, separate; ab, abs + trahere to draw. See Trace.
+
+## accent
+
+- Record: `ac|cent` = ad- + cant; literal "to + sing"; definition "the way people from one place say words"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. accent, L. accentus; ad + cantus a singing, canere to sing. See Cant.
+
+## acceptance
+
+- Record: `ac|cept|ance` = ad- + cap + -ance; literal "to + take + state of"; definition "agreeing to take something or to let someone join"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *accept*): F. accepter, L. acceptare, freq. of accipere; ad + capere to take; akin to E. heave.
+
+## accuracy
+
+- Record: `ac|cur|acy` = ad- + cur + -cy; literal "to + care + state of"; definition "being correct and exact"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *accurate*): L. accuratus, p. p. and a., fr. accurare to take care of; ad + curare to take care, cura care. See Cure.
+
+## action
+
+- Record: `act|ion` = act + -ion; literal "do + act of"; definition "something that is done"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. action, L. actio, fr. agere to do. See Act.
+
+## active
+
+- Record: `act|ive` = act + -ive; literal "do + tending to"; definition "busy, moving or working"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. actif, L. activus, fr. agere to act.
+
+## actor
+
+- Record: `act|or` = act + -or; literal "do + one who"; definition "a person who performs in plays or films"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. actor, fr. agere to act.
+
+## actual
+
+- Record: `act|ual` = act + -al; literal "do + relating to"; definition "real, not imagined"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. actuel, F. actuel, L. actualis, fr. agere to do, act.
+
+## addition
+
+- Record: `ad|dit|ion` = ad- + dit + -ion; literal "to + give + act of"; definition "putting numbers together, or something added"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. addition, L. additio, fr. addere to add.
+
+## adhere
+
+- Record: `ad|here` = ad- + her; literal "to + stick"; definition "to stick firmly to something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. adhaerere, adhaesum; ad + haerere to stick: cf. F. adhérer. See Aghast.
+
+## adhesive
+
+- Record: `ad|hes|ive` = ad- + her + -ive; literal "to + stick + tending to"; definition "a substance such as glue that sticks things together"
+- Reference: Online Etymology Dictionary, [adhesive](https://www.etymonline.com/word/adhesive): Latin adhaerere "stick to".
+
+## adjective
+
+- Record: `ad|ject|ive` = ad- + ject + -ive; literal "to + throw + tending to"; definition "a word that describes a noun, such as tall"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. adjectivum (sc. nomen), neut. of adjectivus that is added, fr. adjicere: cf. F. adjectif. See Adject.
+
+## admire
+
+- Record: `ad|mire` = ad- + mir; literal "to + wonder"; definition "to look up to someone or something with respect"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. admirer, fr. L. admirari; ad + mirari to wonder, for smirari, akin to Gr. smi, and E. smile.
+
+## adopt
+
+- Record: `ad|opt` = ad- + opt; literal "to + choose"; definition "to take a child into your family by law"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. adoptare; ad + optare to choose, desire: cf. F. adopter. See Option.
+
+## adoption
+
+- Record: `ad|opt|ion` = ad- + opt + -ion; literal "to + choose + act of"; definition "taking a child into your family by law"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. adoptio, allied to adoptare to adopt: cf. F. adoption.
+
+## adorable
+
+- Record: `ad|or|able` = ad- + or + -able; literal "to + speak + able to be"; definition "very cute and easy to love"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. adorabilis, fr. adorare: cf. F. adorable.
+
+## adore
+
+- Record: `ad|ore` = ad- + or; literal "to + speak"; definition "to love someone very much"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. aouren, anouren, adoren, OF. aorer, adorer, F. adorer, fr. L. adorare; ad + orare to speak, pray, os, oris, mouth. In OE. confused with honor, the French prefix a- being confused with ...
+
+## adverb
+
+- Record: `ad|verb` = ad- + verb; literal "to + word"; definition "a word that tells more about a verb, such as quickly"
+- Reference: Etymological Wordnet (from Wiktionary): traced to *adverbium*.
+
+## agent
+
+- Record: `ag|ent` = act + -ent; literal "do + one who"; definition "a person who acts for someone else"
+- Reference: Etymological Wordnet (from Wiktionary): traced to *agens*.
+
+## alliteration
+
+- Record: `al|liter|ation` = ad- + liter + -ion; literal "to + letter + act of"; definition "using words close together that start with the same sound"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. ad + litera letter. See Letter.
+
+## altitude
+
+- Record: `alt|itude` = alt + -tude; literal "high + state of"; definition "how high something is above the ground or sea"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. altitudo, fr. altus high. Cf. Altar, Haughty, Enhance.
+
+## announce
+
+- Record: `an|nounce` = ad- + nounc; literal "to + tell"; definition "to tell people something officially"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. anoncier, F. annoncer, fr. L. annuntiare; ad + nuntiare to report, relate, nuntius messenger, bearer of news. See Nuncio, and cf. Annunciate.
+
+## announcer
+
+- Record: `an|nounc|er` = ad- + nounc + -er; literal "to + tell + one who"; definition "a person who gives news on radio or television"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *announce*): OF. anoncier, F. annoncer, fr. L. annuntiare; ad + nuntiare to report, relate, nuntius messenger, bearer of news. See Nuncio, and cf. Annunciate.
+
+## annual
+
+- Record: `ann|ual` = ann + -al; literal "year + relating to"; definition "happening once every year"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. annuel, F. annuel, fr. L. annualis, fr. annus year. Cf. Annals.
+
+## anticipate
+
+- Record: `anti|cip|ate` = ante- + cap + -ate; literal "before + take + to make"; definition "to expect something and get ready for it"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. anticipatus, p. p. of anticipare to anticipate; ante + capere to make. See Capable.
+
+## antigravity
+
+- Record: `anti|grav|ity` = anti- + grav + -ity; literal "against + heavy + quality of"; definition "an imaginary force that cancels gravity"
+- Reference: MorphoLex word-part data : anti- "against" + gravity (*gravity* is reviewed above).
+
+## antisocial
+
+- Record: `anti|soci|al` = anti- + soci + -al; literal "against + companion + relating to"; definition "not wanting to be with others, or harmful to them"
+- Reference: Etymological Wordnet (from Wiktionary): traced to *socialis*, *socius*.
+
+## antonym
+
+- Record: `ant|onym` = anti- + nym; literal "opposite + name"; definition "a word that means the opposite of another word"
+- Reference: Online Etymology Dictionary, [antonym](https://www.etymonline.com/word/antonym): anti- "opposite of" + Greek onyma "name".
+
+## appetite
+
+- Record: `ap|petite` = ad- + pet; literal "to + seek"; definition "a wish to eat"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. appetit, F. appétit, fr. L. appetitus, fr. appetere to strive after, long for; ad + petere to seek. See Petition, and cf. Appetence.
+
+## appreciate
+
+- Record: `ap|preci|ate` = ad- + prec + -ate; literal "to + price + to make"; definition "to be thankful for something and know its worth"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. appretiatus, p. p. of appretiare to value at a price, appraise; ad + pretiare to prize, pretium price. Cf. Appraise.
+
+## approve
+
+- Record: `ap|prove` = ad- + prob; literal "to + test"; definition "to say that something is good or allowed"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. aproven, appreven, to prove, OF. aprover, F. approuver, to approve, fr. L. approbare; ad + probare to esteem as good, approve, prove. See Prove, and cf. Approbate.
+
+## aquarium
+
+- Record: `aqu|arium` = aqua + -arium; literal "water + place for"; definition "a glass tank for keeping fish"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *ewer*): ... ewer, euwier, prop. a water carrier, F. évier a washing place, sink, aiguière ewer, L. aquarius, adj., water carrying, n., a water carrier, fr. aqua water; akin to Goth. ahwa water, river, ...
+
+## artful
+
+- Record: `art|ful` = art + -ful; literal "skill + full of"; definition "clever or skillful"
+- Reference: Webster's Revised Unabridged Dictionary (1913): From Art.
+
+## artist
+
+- Record: `art|ist` = art + -ist; literal "skill + one who"; definition "a person who makes art"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. artiste, LL. artista, fr. L. ars. See Art, n., and cf. Artiste.
+
+## ascend
+
+- Record: `a|scend` = ad- + scend; literal "to + climb"; definition "to go up"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. ascendere; ad + scandere to climb, mount. See Scan.
+
+## associate
+
+- Record: `as|soci|ate` = ad- + soci + -ate; literal "to + companion + to make"; definition "to connect things in your mind, or a person you work with"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. associatus, p. p. of associare; ad + sociare to join or unite, socius companion. See Social.
+
+## assume
+
+- Record: `as|sume` = ad- + sum; literal "to + take"; definition "to believe something is true without checking"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. assumere; ad + sumere to take; sub + emere to take, buy: cf. F. assumer. See Redeem.
+
+## astronaut
+
+- Record: `astro|naut` = astro- + naut; literal "star + sailor"; definition "a person who travels into space"
+- Reference: Online Etymology Dictionary, [astronaut](https://www.etymonline.com/word/astronaut): astro- "star" + Greek nautēs "sailor".
+
+## astronomer
+
+- Record: `astro|nom|er` = astro- + nom + -er; literal "star + law + one who"; definition "a scientist who studies stars and planets"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *astronomy*): OE. astronomie, F. astronomie, L. astronomia, fr. Gr. Star, and Nomad.
+
+## astronomy
+
+- Record: `astro|nom|y` = astro- + nom + -y; literal "star + law + act of"; definition "the study of stars, planets and space"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. astronomie, F. astronomie, L. astronomia, fr. Gr. Star, and Nomad.
+
+## audience
+
+- Record: `aud|ience` = aud + -ence; literal "hear + state of"; definition "the people who watch or listen to a show"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. audience, L. audientia, fr. audire to hear. See Audible, a.
+
+## auditorium
+
+- Record: `aud|itorium` = aud + -ory; literal "hear + place for"; definition "a large room where people watch a show or listen to a talk"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *auditory*): L. auditorius.
+
+## autocrat
+
+- Record: `auto|crat` = auto- + crat; literal "self + rule"; definition "a ruler with total power"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *hard*): ... Sw. hård, Goth. hardus, Gr.,, strength, and also to E. -ard, as in coward, drunkard, -crat, -cracy in autocrat, democracy; cf. Skr. kratu strength, to do, make. Gf.Hardy.
+
+## autograph
+
+- Record: `auto|graph` = auto- + graph; literal "self + write"; definition "a famous person's own signature"
+- Reference: Online Etymology Dictionary, [autograph](https://www.etymonline.com/word/autograph): auto- "self" + graphein "to write": "written with one's own hand".
+
+## automobile
+
+- Record: `auto|mobile` = auto- + mot; literal "self + move"; definition "a car"
+- Reference: Etymological Wordnet (from Wiktionary): traced to *mobilis*.
+
+## autonomy
+
+- Record: `auto|nom|y` = auto- + nom + -y; literal "self + law + state of"; definition "the right to rule or decide for yourself"
+- Reference: Online Etymology Dictionary, [autonomy](https://www.etymonline.com/word/autonomy): auto- "self" + nomos "custom, law": "living by one's own laws".
+
+## bicycle
+
+- Record: `bi|cycle` = bi- + cycl; literal "two + wheel"; definition "a vehicle with two wheels that you pedal"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. bi- + cycle.
+
+## bilateral
+
+- Record: `bi|later|al` = bi- + later + -al; literal "two + side + relating to"; definition "shared by or done by two sides"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. bi- + lateral: cf. F. bilatéral.
+
+## bilingual
+
+- Record: `bi|lingu|al` = bi- + lingu + -al; literal "two + tongue + relating to"; definition "able to speak two languages well"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. bilinguis; bis twice + lingua tongue, language.
+
+## biography
+
+- Record: `bio|graph|y` = bio- + graph + -y; literal "life + write + act of"; definition "the story of a person's life written by someone else"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Gr. ; life + to write: cf. F. biographie. See Graphic.
+
+## biologist
+
+- Record: `bio|log|ist` = bio- + log + -ist; literal "life + study + one who"; definition "a scientist who studies living things"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *biology*): Gr. life + -logy: cf. F. biologie.
+
+## biology
+
+- Record: `bio|log|y` = bio- + log + -y; literal "life + study + act of"; definition "the study of living things"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Gr. life + -logy: cf. F. biologie.
+
+## biosphere
+
+- Record: `bio|sphere` = bio- + sphere; literal "life + ball"; definition "all the parts of the earth where living things are found"
+- Reference: Etymological Wordnet (from Wiktionary): traced to *sphera*.
+
+## biped
+
+- Record: `bi|ped` = bi- + ped; literal "two + foot"; definition "an animal that walks on two feet"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. bipes; bis twice + pes, pedis, bipède.
+
+## bisect
+
+- Record: `bi|sect` = bi- + sect; literal "two + cut"; definition "to cut into two equal parts"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. bis twice + secare, sectum, to cut.
+
+## capital
+
+- Record: `capit|al` = capit + -al; literal "head + relating to"; definition "the city where a country's or state's government is based; also, a letter such as A, B or C"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. capital, L. capitalis capital (in senses 1 & 2), fr. caput head. See Chief, and cf. Capital, n.
+
+## carnivore
+
+- Record: `carn|ivore` = carn + -vore; literal "meat + eater of"; definition "an animal that eats meat"
+- Reference: Online Etymology Dictionary, [carnivore](https://www.etymonline.com/word/carnivore): Latin carnivorus "flesh-eating".
+
+## central
+
+- Record: `centr|al` = centr + -al; literal "center + relating to"; definition "in the middle, or most important"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. centralis, fr. centrum: cf. F. central. See Center.
+
+## chronic
+
+- Record: `chron|ic` = chron + -ic; literal "time + relating to"; definition "lasting for a very long time"
+- Reference: Online Etymology Dictionary, [chronic](https://www.etymonline.com/word/chronic): Greek khronos "time": "of time, concerning time".
+
+## circular
+
+- Record: `circul|ar` = circ + -al; literal "circle + relating to"; definition "round, like a circle"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. circularis, fr. circulus circle: cf. F. circulaire. See Circle.
+
+## circulate
+
+- Record: `circul|ate` = circ + -ate; literal "circle + to make"; definition "to move around and around"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. circulatus, p. p. of circulare, v. t., to surround, make round, circulari, v. i., to gather into a circle. See Circle.
+
+## circulation
+
+- Record: `circul|ation` = circ + -ion; literal "circle + act of"; definition "the movement of blood around the body"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. circulatio: cf. F. circulation.
+
+## circumference
+
+- Record: `circum|fer|ence` = circum- + fer + -ence; literal "around + carry + state of"; definition "the distance around a circle"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *circumfer*): L. circumferre; circum + ferre to bear. See lst Bear.
+
+## civic
+
+- Record: `civ|ic` = civ + -ic; literal "citizen + relating to"; definition "to do with a city or its people"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L.civicus, fr. civis citizen. See City.
+
+## clarify
+
+- Record: `clar|ify` = clar + -fy; literal "clear + to make"; definition "to make something easier to understand"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. clarifier, from L. clarificare; clarus clear + facere to make. See Clear, and Fact.
+
+## clarity
+
+- Record: `clar|ity` = clar + -ity; literal "clear + state of"; definition "being clear and easy to see or understand"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. claritas, fr. clarus clear: cf. F. clarté.
+
+## collaboration
+
+- Record: `col|labor|ation` = con- + labor + -ion; literal "together + work + act of"; definition "working with others on something"
+- Reference: MorphoLex word-part data ({<co<(labor)>ate>}>ion>): *col-* + *labor* + *-ation*; the parts are reviewed above under *cooperation* and *laboratory*.
+
+## combat
+
+- Record: `com|bat` = con- + bat; literal "with + beat"; definition "fighting between people or armies"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. combattre; pref. com- + battre to beat, fr. L. battuere to strike. See Batter.
+
+## community
+
+- Record: `com|mun|ity` = con- + mun + -ity; literal "together + duty + quality of"; definition "a group of people who live in the same place or share something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. communitas: cf. OF. communité. Cf. Commonalty, and see Common.
+
+## compel
+
+- Record: `com|pel` = con- + pel; literal "together + drive"; definition "to force someone to do something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. compellere, compilstum, to drive together, to compel, urge; com- + pellere to drive: cf. OF. compellir. See Pulse.
+
+## compete
+
+- Record: `com|pete` = con- + pet; literal "together + seek"; definition "to try to win against others"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. completere, competitum; com- + petere to seek. See Petition.
+
+## competition
+
+- Record: `com|petit|ion` = con- + pet + -ion; literal "together + seek + act of"; definition "a contest that people try to win"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. competitio. See Conpete.
+
+## competitive
+
+- Record: `com|petit|ive` = con- + pet + -ive; literal "together + seek + tending to"; definition "liking to win, or full of competition"
+- Reference: MorphoLex word-part data ({(compete)}>ive>): *compete* + *-itive*; see *compete*.
+
+## competitor
+
+- Record: `com|petit|or` = con- + pet + -or; literal "together + seek + one who"; definition "a person who tries to win a contest"
+- Reference: MorphoLex word-part data ({(compete)}>or>): *compete* + *-itor*; see *compete*.
+
+## complete
+
+- Record: `com|plete` = con- + ple; literal "completely + fill"; definition "having all its parts, or to finish something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. completus, p. p. of complere to fill. See Full, a., and cf. Comply, Compline.
+
+## completely
+
+- Record: `com|plete|ly` = con- + ple + -ly; literal "completely + fill + in this way"; definition "in every way, with nothing left out"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *complete*): L. completus, p. p. of complere to fill. See Full, a., and cf. Comply, Compline.
+
+## completion
+
+- Record: `com|plet|ion` = con- + ple + -ion; literal "completely + fill + state of"; definition "the finishing of something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. completio a filling, a fulfillment.
+
+## comply
+
+- Record: `com|ply` = con- + ple; literal "completely + fill"; definition "to do what a rule or person asks"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Perh. formed fr. compliment, influenced by ply, pliant, which are of different origin: cf. It. complire to compliment, finish, suit. See Compliment, Complete.
+
+## component
+
+- Record: `com|pon|ent` = con- + pon + -ent; literal "together + put + that which"; definition "one of the parts that make up something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. componens, p. pr. of componere. See Compound, v. t.
+
+## composer
+
+- Record: `com|pos|er` = con- + pon + -er; literal "together + put + one who"; definition "a person who writes music"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *compose*): F. composer; com- + poser to place. The sense is that of L. componere, but the prigin is different. See Pose, v. t.
+
+## composition
+
+- Record: `com|pos|ition` = con- + pon + -ion; literal "together + put + act of"; definition "a piece of writing or music"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. composition, fr. L. compositio. See Composite.
+
+## computer
+
+- Record: `com|put|er` = con- + put + -er; literal "together + reckon + that which"; definition "a machine that stores and works with information"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *compute*): L. computare. See Count, v. t.
+
+## concentrate
+
+- Record: `con|centr|ate` = con- + centr + -ate; literal "together + center + to make"; definition "to give all your attention to one thing"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. con- + L. centrum center. Cf. Concenter.
+
+## concentration
+
+- Record: `con|centr|ation` = con- + centr + -ion; literal "together + center + act of"; definition "giving all your attention to one thing"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *concentre*): F. concentrer, fr. L. con- + centrum center. See Center, and cf. Concentrate
+
+## confront
+
+- Record: `con|front` = con- + front; literal "with + face"; definition "to face a problem or person without backing away"
+- Reference: Etymological Wordnet (from Wiktionary): traced to *confrontare*.
+
+## conjunction
+
+- Record: `con|junct|ion` = con- + junct + -ion; literal "together + join + act of"; definition "a word such as and or but that joins parts of a sentence"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. conjunctio: cf. F. conjunction. See Conjoin.
+
+## consecutive
+
+- Record: `con|secut|ive` = con- + sequ + -ive; literal "together + follow + tending to"; definition "following one after another without a break"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *consequent*): L. consequens, -entis, p. pr. of consequi to follow; con- + sequi to follow: cf. F. conséquent. See Second, and cf. Consecution.
+
+## conservation
+
+- Record: `con|serv|ation` = con- + serv + -ion; literal "completely + keep + act of"; definition "the protection of nature"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. conservatio: cf. F. conservation.
+
+## conserve
+
+- Record: `con|serve` = con- + serv; literal "completely + keep"; definition "to use something carefully so that it lasts"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. conserver, L. conservare; con- + servare to keep, guard. See Serve.
+
+## consist
+
+- Record: `con|sist` = con- + sist; literal "together + stand"; definition "to be made up of certain things"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. consistere to stand still or firm; con- + sistere to stand, cause to stand, stare to stand: cf. F. consister. See Stand.
+
+## constantly
+
+- Record: `con|stant|ly` = con- + stat + -ly; literal "with + stand + in this way"; definition "all the time, without stopping"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *constant*): L. onstans, -antis, p.pr. of constare to stand firm, to be consistent; con- + stare to stand: cf.F. constant. See Stand and f. Cost, v. t.
+
+## construct
+
+- Record: `con|struct` = con- + struct; literal "together + build"; definition "to build something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. constructus, p.p. of construere to bring together, to construct; con- + struere to pile up, set in order. See Structure, and cf. Construe.
+
+## consume
+
+- Record: `con|sume` = con- + sum; literal "completely + take"; definition "to eat, drink or use up"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. consumere to take wholly or complectely, to consume; con- + sumere to take; sub + emere to buv. See Redeem.
+
+## consumer
+
+- Record: `con|sum|er` = con- + sum + -er; literal "completely + take + one who"; definition "a person who buys and uses things"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *consume*): L. consumere to take wholly or complectely, to consume; con- + sumere to take; sub + emere to buv. See Redeem.
+
+## contest
+
+- Record: `con|test` = con- + test; literal "together + witness"; definition "a competition that people try to win"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. contester, fr. L. contestari to call to witness, contestari litem to introduce a lawsuit by calling witnesses, to bring an action; con- + testari to be a witness, testic witness. See ...
+
+## contestant
+
+- Record: `con|test|ant` = con- + test + -ant; literal "together + witness + one who"; definition "a person who takes part in a competition"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *contest*): F. contester, fr. L. contestari to call to witness, contestari litem to introduce a lawsuit by calling witnesses, to bring an action; con- + testari to be a witness, testic witness. See ...
+
+## context
+
+- Record: `con|text` = con- + text; literal "together + weave"; definition "the words around a word that help you understand it"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. contextus, p.p. of contexere to weave, to unite; con- + texere to weave. See Text.
+
+## contraction
+
+- Record: `con|tract|ion` = con- + tract + -ion; literal "together + pull + act of"; definition "a short form such as don't, or a tightening of a muscle"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. contractio: cf. F. contraction.
+
+## contradict
+
+- Record: `contra|dict` = contra- + dict; literal "against + say"; definition "to say the opposite of what someone else said"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. contradictus, p.p. of contradicere to speak against; contra + dicere to speak. See Diction.
+
+## contradiction
+
+- Record: `contra|dict|ion` = contra- + dict + -ion; literal "against + say + act of"; definition "two statements that cannot both be true"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. contradictio answer, objection: cf. F. contradiction.
+
+## contrast
+
+- Record: `contra|st` = contra- + stat; literal "against + stand"; definition "a clear difference between things"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. contraster, LL. contrastare to resist, withstand, fr. L. contra + stare to stand. See Stand.
+
+## contribute
+
+- Record: `con|tribute` = con- + trib; literal "together + give"; definition "to give something to help a shared effort"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. contributus, p.p. of contribuere to bring together, to add; con- + tribuere to grant, impart. See Tribute.
+
+## controversy
+
+- Record: `contro|vers|y` = contra- + vert + -y; literal "against + turn + state of"; definition "a public disagreement about something people feel strongly about"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. controversia, fr. controversus turned against, disputed; contro- = contra + versus, p.p. of vertere to turn. See Verse.
+
+## convenient
+
+- Record: `con|ven|ient` = con- + ven + -ent; literal "together + come + being"; definition "easy to use, or suiting your plans"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. conveniens, -entis, suitable, p.pr. of convenire to be suitable, to come. See Convene, v. i.
+
+## conversion
+
+- Record: `con|vers|ion` = con- + vert + -ion; literal "completely + turn + act of"; definition "changing something from one form to another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. conversio: cf. F. conversion. See Convert.
+
+## convey
+
+- Record: `con|vey` = con- + via; literal "together + road"; definition "to carry something, or to share an idea"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. conveir, convoier, to escort, convoy, F. convoyer, LL. conviare, fr. L. con- + via way. See Viaduct, Voyage, and cf. Convoy.
+
+## convoy
+
+- Record: `con|voy` = con- + via; literal "together + road"; definition "a group of ships or trucks traveling together"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *convey*): OF. conveir, convoier, to escort, convoy, F. convoyer, LL. conviare, fr. L. con- + via way. See Viaduct, Voyage, and cf. Convoy.
+
+## coordinate
+
+- Record: `co|ordin|ate` = con- + ordin + -ate; literal "together + order + to make"; definition "to make parts or people work well together"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. co- + L. ordinatus, p.p. of ordinare to regulate. See Ordain.
+
+## correctly
+
+- Record: `cor|rect|ly` = con- + rect + -ly; literal "completely + straight + in this way"; definition "in the right way, without mistakes"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *correct*): L. correctus, p. p. of corrigere to make straight, to correct; cor- + regere to lead straight: cf. F. correct. See Regular, Right, and cf. Escort.
+
+## counterpart
+
+- Record: `counter|part` = contra- + part; literal "against + share"; definition "a person or thing that matches another"
+- Reference: Online Etymology Dictionary, [counterpart](https://www.etymonline.com/word/counterpart): contre "facing, opposite" + partie, from partir "to divide".
+
+## creation
+
+- Record: `creat|ion` = cre + -ion; literal "make + act of"; definition "something new that has been made"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. creatio: cf. F. cr. See Create.
+
+## creative
+
+- Record: `creat|ive` = cre + -ive; literal "make + tending to"; definition "good at making new things or having new ideas"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *create*): L. creatus, p. p. of creare to create; akin to Gr. k to make, and to E. ending -cracy in aristocracy, also to crescent, cereal.
+
+## creator
+
+- Record: `creat|or` = cre + -or; literal "make + one who"; definition "a person who makes something new"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *create*): L. creatus, p. p. of creare to create; akin to Gr. k to make, and to E. ending -cracy in aristocracy, also to crescent, cereal.
+
+## creature
+
+- Record: `creat|ure` = cre + -ure; literal "make + result of"; definition "any living animal"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. cr, L. creatura. See Create.
+
+## critic
+
+- Record: `crit|ic` = crit + -ic; literal "judge + one who"; definition "a person who judges books, films or art"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. criticus, Gr. able to discuss, from Certain, and cf. Critique.
+
+## culture
+
+- Record: `cult|ure` = cult + -ure; literal "care for + result of"; definition "the ideas, art and customs of a group of people"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. culture, L. cultura, fr. colere to till, cultivate; of uncertain origin. Cf. Colony.
+
+## curious
+
+- Record: `cur|ious` = cur + -ous; literal "care + full of"; definition "wanting to know or learn more"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. curios, curius, F. curieux, L. curiosus careful, inquisitive, fr. cura care. See Cure.
+
+## currency
+
+- Record: `curr|ency` = curr + -cy; literal "run + state of"; definition "the money used in a country"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Cf. LL. currentia a current, fr. L. currens, p. pr. of currere to run. See Current.
+
+## cyclist
+
+- Record: `cycl|ist` = cycl + -ist; literal "wheel + one who"; definition "a person who rides a bicycle"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *cycle*): F. ycle, LL. cyclus, fr. Gr. cakra wheel, circle. See Wheel.
+
+## debate
+
+- Record: `de|bate` = de- + bat; literal "down + beat"; definition "to argue about a topic in an organized way"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. debatre, F. débattre; L. de + batuere to beat. See Batter, v. t., and cf. Abate.
+
+## decay
+
+- Record: `de|cay` = de- + cad; literal "down + fall"; definition "to rot or break down slowly"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. decaeir, dechaer, decheoir, F. déchoir, to decline, fall, become less; L. de- + cadere to fall. See Chance.
+
+## deceive
+
+- Record: `de|ceive` = de- + cap; literal "down + take"; definition "to make someone believe something that is not true"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. deceveir, F. décevoir, fr. L. decipere to catch, insnare, deceive; de- + capere to take, catch. See Capable, and cf. Deceit, Deception.
+
+## declaration
+
+- Record: `de|clar|ation` = de- + clar + -ion; literal "completely + clear + act of"; definition "an official statement"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. déclaration, fr. L. declaratio, fr. declarare. See Declare.
+
+## declare
+
+- Record: `de|clare` = de- + clar; literal "completely + clear"; definition "to say something in a firm or official way"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. déclarer, from L. declarare; de + clarare to make clear, clarus, clear, bright. See Clear.
+
+## decline
+
+- Record: `de|cline` = de- + clin; literal "down + lean"; definition "to become less, or to say no politely"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. declinen to bend down, lower, sink, decline (a noun), F. décliner to decline, refuse, fr. L. declinare to turn aside, inflect (a part of speech), avoid; de- + clinare to incline; akin ...
+
+## democracy
+
+- Record: `demo|crac|y` = demo- + crat + -y; literal "people + rule + state of"; definition "a system in which people vote for their leaders"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. démocratie, fr. Gr. dhmokratia; dh^mos the people + kratei^n to be strong, to rule, kratos strength.
+
+## democrat
+
+- Record: `demo|crat` = demo- + crat; literal "people + rule"; definition "a person who believes in rule by the people; with a capital D, a member of the Democratic Party in the United States"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Cf. F. démocrate.
+
+## demonstrate
+
+- Record: `de|monstr|ate` = de- + mon + -ate; literal "completely + show + to make"; definition "to show clearly how something works"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. demonstratus, p. p. of demonstrare to demonstrate; de- + monstrare to show. See Monster.
+
+## demonstration
+
+- Record: `de|monstr|ation` = de- + mon + -ion; literal "completely + show + act of"; definition "a showing of how something works"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. demonstratio: cf. F. démonstration.
+
+## denominator
+
+- Record: `de|nomin|ator` = de- + nomin + -or; literal "completely + name + that which"; definition "the bottom number in a fraction"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Cf. F. dénominateur.
+
+## dental
+
+- Record: `dent|al` = dent + -al; literal "tooth + relating to"; definition "to do with teeth, as in dental care"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. dens, dentis, tooth: cf. F. dental. See Tooth.
+
+## dentist
+
+- Record: `dent|ist` = dent + -ist; literal "tooth + one who"; definition "a doctor who takes care of teeth"
+- Reference: Webster's Revised Unabridged Dictionary (1913): From L. dens, dentis, tooth: cf. F. dentiste. See Tooth.
+
+## descend
+
+- Record: `de|scend` = de- + scend; literal "down + climb"; definition "to go down"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. descendre, L. descendere, descensum; de- + scandere to climb. See Scan.
+
+## detect
+
+- Record: `de|tect` = de- + tect; literal "away + cover"; definition "to notice something that is hard to see"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. detectus, p. p. of detegere to uncover, detect; de + tegere to cover. See Tegument.
+
+## detective
+
+- Record: `de|tect|ive` = de- + tect + -ive; literal "away + cover + one who"; definition "a person who solves crimes"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *detect*): L. detectus, p. p. of detegere to uncover, detect; de + tegere to cover. See Tegument.
+
+## detector
+
+- Record: `de|tect|or` = de- + tect + -or; literal "away + cover + that which"; definition "a machine that finds things such as metal or smoke"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *detect*): L. detectus, p. p. of detegere to uncover, detect; de + tegere to cover. See Tegument.
+
+## diagonal
+
+- Record: `dia|gon|al` = dia- + gon + -al; literal "across + angle + relating to"; definition "joining opposite corners with a slanted line"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. diagonalis, fr. Gr. knee: cf. F. diagonal.
+
+## diagram
+
+- Record: `dia|gram` = dia- + gram; literal "across + drawn"; definition "a drawing that shows how something works"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Gr. diagramme. See Graphic.
+
+## dialogue
+
+- Record: `dia|logue` = dia- + log; literal "across + word"; definition "talk between two or more people"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. dialogue, L. dialogus, fr. Gr. dialogue. See Legend.
+
+## diameter
+
+- Record: `dia|meter` = dia- + meter; literal "across + measure"; definition "a straight line across the middle of a circle"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. diamètre, L. diametros, fr. Gr. Meter.
+
+## digest
+
+- Record: `di|gest` = dis- + gest; literal "apart + carry"; definition "to break down food inside the body"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. digestus, p. p. of digerere to separate, arrange, dissolve, digest; di- = dis- + gerere to bear, carry, wear. See Jest.
+
+## digestion
+
+- Record: `di|gest|ion` = dis- + gest + -ion; literal "apart + carry + act of"; definition "the breaking down of food inside the body"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. digestion, L. digestio.
+
+## dimension
+
+- Record: `di|mens|ion` = dis- + mens + -ion; literal "apart + measure + act of"; definition "a size in one direction, such as length or height"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. dimensio, fr. dimensus, p. p. of dimetiri to measure out; di- = dis- + metiri to measure: cf. F. dimension. See Measure.
+
+## disaster
+
+- Record: `dis|aster` = dis- + astr; literal "bad + star"; definition "a sudden event that causes great harm"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. désastre; pref. dés- (L. dis-) + astre star, fr. L. astrum; a word of astrological origin. See Aster, Astral, Star.
+
+## discover
+
+- Record: `dis|cover` = dis- + cover; literal "away + cover"; definition "to find something for the first time"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. discoveren, discuren, descuren, OF. descovrir, descouvrir, F. découvrir; des- (L. dis-) + couvrir to cover. See Cover.
+
+## dissect
+
+- Record: `dis|sect` = dis- + sect; literal "apart + cut"; definition "to cut up a plant or animal to study it"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. dissectus, p. p. of dissecare; dis- + secare to cut. See Section.
+
+## dissolve
+
+- Record: `dis|solve` = dis- + solv; literal "apart + loosen"; definition "to mix into a liquid until it disappears"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. dissolvere, dissolutum; dis- + solvere to loose, free. See Solve, and cf. Dissolute.
+
+## distance
+
+- Record: `di|st|ance` = dis- + stat + -ance; literal "apart + stand + state of"; definition "the amount of space between two things"
+- Reference: Online Etymology Dictionary, [distance](https://www.etymonline.com/word/distance): Latin distare "stand apart", from dis- "apart, off" + stare "to stand".
+
+## distant
+
+- Record: `di|st|ant` = dis- + stat + -ant; literal "apart + stand + being"; definition "far away"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., fr. L. distans, -antis, p. pr. of distare to stand apart, be separate or distant; dis- + stare to stand. See Stand.
+
+## distinct
+
+- Record: `di|stinct` = dis- + stinct; literal "apart + mark"; definition "clearly different or easy to notice"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. distinctus, p. p. of distinguere: cf. F. distinct. See Distinguish.
+
+## distinction
+
+- Record: `di|stinct|ion` = dis- + stinct + -ion; literal "apart + mark + state of"; definition "a difference between things"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. distinctio: cf. F. distinction.
+
+## distinctive
+
+- Record: `di|stinct|ive` = dis- + stinct + -ive; literal "apart + mark + tending to"; definition "easy to notice because it is different"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *distinct*): L. distinctus, p. p. of distinguere: cf. F. distinct. See Distinguish.
+
+## diverse
+
+- Record: `di|verse` = dis- + vert; literal "apart + turn"; definition "made up of many different kinds"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *divers*): F. divers, L. diversus turned in different directions, different, p. p. of divertere. See Divert, and cf. Diverse.
+
+## diversity
+
+- Record: `di|vers|ity` = dis- + vert + -ity; literal "apart + turn + state of"; definition "a mix of many different kinds"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. diversité, L. diversitas, fr. diversus. See Diverse.
+
+## domestic
+
+- Record: `domest|ic` = dom + -ic; literal "home + relating to"; definition "to do with home, or tame like a pet"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. domesticus, fr. domus use: cf. F. domestique. See 1st Dome.
+
+## dormitory
+
+- Record: `dorm|itory` = dorm + -ory; literal "sleep + place for"; definition "a building with bedrooms for students"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. dormitorium, fr. dormitorius of or for sleeping, fr. dormire to sleep. See Dormant.
+
+## durable
+
+- Record: `dur|able` = dur + -able; literal "lasting + able to"; definition "strong enough to last a long time"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. durabilis, fr. durare to last: cf. F. durable. See Dure.
+
+## editor
+
+- Record: `e|dit|or` = ex- + dit + -or; literal "out of + give + one who"; definition "a person who gets writing ready to be read by others"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L., that which produces, from edere to publish: cf. F. éditeur.
+
+## efficient
+
+- Record: `ef|fic|ient` = ex- + fac + -ent; literal "out of + make + being"; definition "working well without wasting time or energy"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. efficiens, -entis, p. pr. of efficere to effect: cf. F. efficient. See Effect, n.
+
+## eject
+
+- Record: `e|ject` = ex- + ject; literal "out of + throw"; definition "to push or throw something out with force"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. ejectus, p. p. of ejicere; e out + jacere to throw. See Jet a shooting forth.
+
+## elect
+
+- Record: `e|lect` = ex- + lect; literal "out of + choose"; definition "to choose someone by voting"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. electus, p. p. of eligere to elect; e out + legere to choose. See Legend, and cf. Elite, Eclectic.
+
+## elevate
+
+- Record: `e|lev|ate` = ex- + lev + -ate; literal "out of + lift + to make"; definition "to lift something up higher"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. elevatus, p. p. of elevare; e + levare to lift up, raise, akin to levis light in weight. See Levity.
+
+## elevation
+
+- Record: `e|lev|ation` = ex- + lev + -ion; literal "out of + lift + act of"; definition "how high a place is above the sea"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. elevatio: cf. F. élévation.
+
+## elevator
+
+- Record: `e|lev|ator` = ex- + lev + -or; literal "out of + lift + that which"; definition "a machine that carries people up and down in a building"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *elevate*): L. elevatus, p. p.
+
+## eloquent
+
+- Record: `e|loqu|ent` = ex- + loqu + -ent; literal "out of + speak + being"; definition "able to speak or write beautifully"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. éloquent, L. eloquens, -entis, p. pr. of eloqui to speak out, declaim; e + loqui to speak. See Loquacious.
+
+## emergency
+
+- Record: `e|merg|ency` = ex- + merg + -cy; literal "out of + plunge + state of"; definition "a sudden, dangerous situation that needs quick action"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *emerge*): L. emergere, emersum; e out + mergere to dip, plunge. See Merge.
+
+## emigrate
+
+- Record: `e|migr|ate` = ex- + migr + -ate; literal "out of + move + to make"; definition "to leave your own country to live in another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. emigratus, p. p. of emigrare to remove, emigrate; e out + migrare to migrate. See Migrate.
+
+## empathy
+
+- Record: `em|path|y` = en- + path + -y; literal "in + feeling + state of"; definition "understanding how another person feels"
+- Reference: Online Etymology Dictionary, [empathy](https://www.etymonline.com/word/empathy): assimilated form of en "in" + pathos "feeling".
+
+## enchant
+
+- Record: `en|chant` = en- + cant; literal "in + sing"; definition "to put under a spell, or to delight someone"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. enchanter, L. incantare to chant or utter a magic formula over or against one, to bewitch; in in, against + cantare to sing. See Chant, and cf. Incantation.
+
+## enclose
+
+- Record: `en|close` = en- + clud; literal "in + close"; definition "to put something inside an envelope, or to surround it"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. enclos, p. p. of enclore to enclose; pref. en- (L. in) + clore to close. See Close, and cf. Inclose, Include.
+
+## enclosure
+
+- Record: `en|clos|ure` = en- + clud + -ure; literal "in + close + result of"; definition "an area with a fence or wall around it"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *enclose*): F. enclos, p. p. of enclore to enclose; pref. en- (L. in) + clore to close. See Close, and cf. Inclose, Include.
+
+## endurance
+
+- Record: `en|dur|ance` = en- + dur + -ance; literal "in + lasting + state of"; definition "the strength to keep going for a long time"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *endure*): F. endurer; pref. en- (L. in) + durer to last. See Dure, v. i., and cf. Indurate.
+
+## endure
+
+- Record: `en|dure` = en- + dur; literal "in + lasting"; definition "to keep going through something difficult"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. endurer; pref. en- (L. in) + durer to last. See Dure, v. i., and cf. Indurate.
+
+## enforce
+
+- Record: `en|force` = en- + fort; literal "to make + strong"; definition "to make people obey a rule or law"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. enforcier to strengthen, force, F. enforcir; pref. en- (L. in) + F. force. See Force.
+
+## enormous
+
+- Record: `e|norm|ous` = ex- + norm + -ous; literal "out of + rule + having"; definition "extremely large"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. enormis enormous, out of rule; e out + norma rule: cf. F. énorme. See Normal.
+
+## epicenter
+
+- Record: `epi|center` = epi- + centr; literal "upon + center"; definition "the place on the ground right above the start of an earthquake"
+- Reference: Online Etymology Dictionary, [epicenter](https://www.etymonline.com/word/epicenter): epi- "on, upon, above" + center.
+
+## epidemic
+
+- Record: `epi|dem|ic` = epi- + dem + -ic; literal "upon + people + relating to"; definition "a disease that spreads quickly to many people"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. epidemus, Gr. épidémique. Cf. Demagogue.
+
+## epilogue
+
+- Record: `epi|logue` = epi- + log; literal "upon + word"; definition "a short part at the end of a book or play"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. épilogue, L. epilogus, fr. Gr. Legend.
+
+## erase
+
+- Record: `e|rase` = ex- + ras; literal "out of + scrape"; definition "to rub out writing or marks"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. erasus, p. p. of eradere to erase; e out + radere to scrape, scratch, shave. See Rase.
+
+## eraser
+
+- Record: `e|ras|er` = ex- + ras + -er; literal "out of + scrape + that which"; definition "a small block used to rub out pencil marks"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *erase*): L. erasus, p. p. of eradere to erase; e out + radere to scrape, scratch, shave. See Rase.
+
+## error
+
+- Record: `err|or` = err + -or; literal "wander + that which"; definition "a mistake"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. error, errur, F. erreur, L. error, fr. errare to err. See Err.
+
+## erupt
+
+- Record: `e|rupt` = ex- + rupt; literal "out of + break"; definition "to burst out suddenly, as a volcano does"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *eruption*): L. eruptio, fr. erumpere, eruptum, to break out; e out + rumpere, to break: cf. F. éruption. See Rupture.
+
+## eruption
+
+- Record: `e|rupt|ion` = ex- + rupt + -ion; literal "out of + break + act of"; definition "a sudden bursting out, as of a volcano"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. eruptio, fr. erumpere, eruptum, to break out; e out + rumpere, to break: cf. F. éruption. See Rupture.
+
+## evict
+
+- Record: `e|vict` = ex- + vinc; literal "out of + conquer"; definition "to force someone to leave a home"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. evictus, p. p. of evincere to overcome completely, evict. See Evince.
+
+## evident
+
+- Record: `e|vid|ent` = ex- + vid + -ent; literal "out of + see + being"; definition "easy to see or understand"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. évinent, l. evidens, -entis; e out + videns, p. pr. of videre to see. See Vision.
+
+## exactly
+
+- Record: `ex|act|ly` = ex- + act + -ly; literal "out of + do + in this way"; definition "in every detail, with no mistake"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *exact*): L. exactus precise, accurate, p. p. of exigere to drive out, to demand, enforce, finish, determine, measure; ex out + agere to drive; cf. F. exact. See Agent, Act.
+
+## exclaim
+
+- Record: `ex|claim` = ex- + clam; literal "out of + shout"; definition "to say something suddenly and loudly"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. exclamare, exclamatum; ex + clamare to cry out; cf. OF. exclamer. See Clam.
+
+## exhibit
+
+- Record: `ex|hibit` = ex- + habit; literal "out of + hold"; definition "to show something in public, or the thing shown"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. exhibitus, p. p. of exhibere to hold forth, to tender, exhibit; ex out + habere to have or hold. See Habit.
+
+## exhibition
+
+- Record: `ex|hibit|ion` = ex- + habit + -ion; literal "out of + hold + act of"; definition "a public show of art or other things"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. exhibitio a delivering: cf. F. exhibition.
+
+## exist
+
+- Record: `ex|ist` = ex- + sist; literal "out of + stand"; definition "to be real or alive"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. existere, exsistere, to step out or forth, emerge, appear, exist; ex out + sistere to cause to stand, to set, put, place, stand still, fr. stare to stand: cf. F. exister. See Stand.
+
+## existence
+
+- Record: `ex|ist|ence` = ex- + sist + -ence; literal "out of + stand + state of"; definition "being real or alive"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *exist*): L. existere, exsistere, to step out or forth, emerge, appear, exist; ex out + sistere to cause to stand, to set, put, place, stand still, fr. stare to stand: cf. F. exister. See Stand.
+
+## exit
+
+- Record: `ex|it` = ex- + it; literal "out of + go"; definition "a way out of a place"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L., 3d pers. sing. pres. of exire to go out. See Exeunt, Issue.
+
+## expect
+
+- Record: `ex|pect` = ex- + spec; literal "out of + look"; definition "to think that something will happen"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. expectatum, to look out for, await, expect; ex + out spectare to look at. See Spectacle.
+
+## expel
+
+- Record: `ex|pel` = ex- + pel; literal "out of + drive"; definition "to force someone to leave"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. expellere, expulsum; ex out + pellere to drive: cf.F. expeller. See Pulse a beat.
+
+## export
+
+- Record: `ex|port` = ex- + port; literal "out of + carry"; definition "to sell goods to another country"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. exportare, exportatum; ex out+portare to carry : cf. F. exporter. See Port demeanor.
+
+## exterminate
+
+- Record: `ex|termin|ate` = ex- + term + -ate; literal "out of + boundary + to make"; definition "to kill off pests completely"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. exterminatus, p. p. of exterminare to abolish, destroy, drive out or away; ex out + terminus boundary, limit. See Term.
+
+## extraction
+
+- Record: `ex|tract|ion` = ex- + tract + -ion; literal "out of + pull + act of"; definition "taking something out, such as a tooth"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *extract*): L. extractus, p. p. of extrahere to extract; ex out + trahere to draw. See Trace, and cf. Estreat.
+
+## famous
+
+- Record: `fam|ous` = fam + -ous; literal "fame + having"; definition "known by many people"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. famosus, fr. fama fame: cf. F. fameux. See Fame.
+
+## festival
+
+- Record: `festiv|al` = fest + -al; literal "feast + relating to"; definition "a time of celebration"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. festival, fr. L. festivum festive jollity, fr. festivus festive, gay. See Festive.
+
+## fiction
+
+- Record: `fict|ion` = fict + -ion; literal "shape + act of"; definition "stories about people and events that are made up"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. fiction, L. fictio, fr. fingere, fictum to form, shape, invent, feign. See Feign.
+
+## firmly
+
+- Record: `firm|ly` = firm + -ly; literal "strong + in this way"; definition "in a strong or steady way"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *firm*): OE. ferme, F. ferme, fr.L. firmus; cf. Skr. dharman support, law, order, dh to hold fast, carry. Cf. Farm, Throne.
+
+## firmness
+
+- Record: `firm|ness` = firm + -ness; literal "strong + state of"; definition "being strong, solid or steady"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *firm*): OE. ferme, F. ferme, fr.L. firmus; cf. Skr. dharman support, law, order, dh to hold fast, carry. Cf. Farm, Throne.
+
+## flammable
+
+- Record: `flamm|able` = flam + -able; literal "fire + able to be"; definition "easily set on fire"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *flam*): Cf. AS. fleám, fl, floght. sq. root 84 . Cf. Flimflam.
+
+## floral
+
+- Record: `flor|al` = flor + -al; literal "flower + relating to"; definition "made of or looking like flowers"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. Floralis belonging to Flora: cf. F. floral. See Flora.
+
+## florist
+
+- Record: `flor|ist` = flor + -ist; literal "flower + one who"; definition "a person who sells flowers"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Cf. F. fleuriste, floriste, fr. F. fleur flower. See Flower.
+
+## fluent
+
+- Record: `flu|ent` = flu + -ent; literal "flow + being"; definition "able to speak or read a language easily"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. fluens, -entis, p.pr. of fluere to flow; cf. Gr. Fluctuate, Flux.
+
+## formless
+
+- Record: `form|less` = form + -less; literal "shape + without"; definition "having no clear shape"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *form*): See Form, n.
+
+## foundation
+
+- Record: `found|ation` = found + -ion; literal "base + act of"; definition "the base that holds up a building"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. fondation, L. fundatio. See Found to establish.
+
+## fraction
+
+- Record: `fract|ion` = fract + -ion; literal "break + act of"; definition "a number that shows part of a whole, such as one half"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. fraction, L. fractio a breaking, fr. frangere, fractum, to break. See Break.
+
+## fragment
+
+- Record: `frag|ment` = fract + -ment; literal "break + result of"; definition "a small piece broken off something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. fragmentum, fr. frangere to break: cf. F. fragment. See Break, v. t.
+
+## genetic
+
+- Record: `gen|etic` = gen + -ic; literal "birth + relating to"; definition "to do with the traits passed on from parents to children"
+- Reference: Online Etymology Dictionary, [genetic](https://www.etymonline.com/word/genetic): from genesis "origin": "pertaining to origins".
+
+## geography
+
+- Record: `geo|graph|y` = geo- + graph + -y; literal "earth + write + act of"; definition "the study of the earth's lands, seas and people"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. géographie, l. geographia, fr. Gr. Graphic.
+
+## geologist
+
+- Record: `geo|log|ist` = geo- + log + -ist; literal "earth + study + one who"; definition "a scientist who studies rocks"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Cf. F. Géologiste.
+
+## geology
+
+- Record: `geo|log|y` = geo- + log + -y; literal "earth + study + act of"; definition "the study of rocks and how the earth was made"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Gr. -logy: cf. F. géologie.
+
+## geometry
+
+- Record: `geo|metr|y` = geo- + meter + -y; literal "earth + measure + act of"; definition "the math of shapes, lines and angles"
+- Reference: Online Etymology Dictionary, [geometry](https://www.etymonline.com/word/geometry): geo- "earth, land" + -metry "a measuring of".
+
+## geothermal
+
+- Record: `geo|therm|al` = geo- + therm + -al; literal "earth + heat + relating to"; definition "using the heat that is inside the earth"
+- Reference: MorphoLex word-part data : geo- "earth" + thermal; see *thermal* and *geology*.
+
+## gesture
+
+- Record: `gest|ure` = gest + -ure; literal "carry + result of"; definition "a movement of the hand or head that shows a meaning"
+- Reference: Webster's Revised Unabridged Dictionary (1913): LL. gestura mode of action, fr. L. gerere, gestum, to bear, behave, perform, act. See Gest a deed.
+
+## graduate
+
+- Record: `grad|uate` = grad + -ate; literal "step + having"; definition "to finish school, or a person who has finished"
+- Reference: Webster's Revised Unabridged Dictionary (1913): LL. graduatus, p. p. of graduare to admit to a degree, fr. L. gradus grade. See Grade, n.
+
+## grateful
+
+- Record: `grate|ful` = grat + -ful; literal "thankful + full of"; definition "feeling thankful"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Grate, a. + full; cf. F. gré thanks, good will, fr. L. gratum, neut. of gratus agreeable, grateful. See Grate, a.
+
+## gratitude
+
+- Record: `grat|itude` = grat + -tude; literal "thankful + state of"; definition "a feeling of being thankful"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. gratitude, LL. gratitudo, from gratus agreeable, grateful. See Grate, a.
+
+## habitable
+
+- Record: `habit|able` = habit + -able; literal "live in + able to be"; definition "good enough to live in"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. habitable, L. habitbilis.
+
+## herbivore
+
+- Record: `herb|ivore` = herb + -vore; literal "plant + eater of"; definition "an animal that eats only plants"
+- Reference: Etymological Wordnet (from Wiktionary): traced to *herbivorus*.
+
+## humanity
+
+- Record: `human|ity` = hum + -ity; literal "human + state of"; definition "all people, or kindness toward others"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. humanitas: cf. F. humanité. See Human.
+
+## hydrogen
+
+- Record: `hydro|gen` = hydro- + gen; literal "water + birth"; definition "the lightest gas, which joins with oxygen to make water"
+- Reference: Online Etymology Dictionary, [hydrogen](https://www.etymonline.com/word/hydrogen): Greek hydr- "water" + French -gène "producing"; it forms water when it burns.
+
+## ignition
+
+- Record: `ign|ition` = ign + -ion; literal "fire + act of"; definition "the system that starts a car's engine"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *ignite*): L. ignitus, p.p. of ignire to ignite, fr. ignis fire. See Igneous.
+
+## illegal
+
+- Record: `il|leg|al` = in- + leg + -al; literal "not + law + relating to"; definition "not allowed by the law"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. il- not + legal: cf. F. illégal.
+
+## illegible
+
+- Record: `il|leg|ible` = in- + lect + -ible; literal "not + read + able to be"; definition "written too badly to read"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *legible*): L. legibilis, fr. legere to read: cf. OF. legible. See Legend.
+
+## immense
+
+- Record: `im|mense` = in- + mens; literal "not + measure"; definition "extremely large"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. immensus; pref. im- not + mensus, p. p. of metiri to measure: cf. F. immense. See Measure.
+
+## immerse
+
+- Record: `im|merse` = in- + merg; literal "into + plunge"; definition "to put something completely into a liquid"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. immersus, p. p. of immergere. See Immerge.
+
+## immigrant
+
+- Record: `im|migr|ant` = in- + migr + -ant; literal "into + move + one who"; definition "a person who comes to live in a new country"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. immigrans, p. pr. of immigrare to go into: cf. F. immigrant. See Immigrate.
+
+## immigrate
+
+- Record: `im|migr|ate` = in- + migr + -ate; literal "into + move + to make"; definition "to come into a new country to live"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. immigrare, immigratum, to immigrate; pref. im- in + migrare to migrate. See Migrate.
+
+## immune
+
+- Record: `im|mune` = in- + mun; literal "not + duty"; definition "protected from getting a disease"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *immunity*): L. immunitas, fr. immunis free from a public service; pref. im- not + munis complaisant, obliging, cf. munus service, duty: cf. F. immunité. See Common, and cf. Mean, a.
+
+## immunity
+
+- Record: `im|mun|ity` = in- + mun + -ity; literal "not + duty + state of"; definition "protection from getting a disease"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. immunitas, fr. immunis free from a public service; pref. im- not + munis complaisant, obliging, cf. munus service, duty: cf. F. immunité. See Common, and cf. Mean, a.
+
+## implant
+
+- Record: `im|plant` = in- + plant; literal "into + plant"; definition "to put something into the body in an operation"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. im- in + plant: cf. F. implanter.
+
+## imply
+
+- Record: `im|ply` = in- + plic; literal "into + fold"; definition "to suggest something without saying it"
+- Reference: Webster's Revised Unabridged Dictionary (1913): From the same source as employ. See Employ, Ply, and cf. Implicate, Apply.
+
+## import
+
+- Record: `im|port` = in- + port; literal "into + carry"; definition "to bring goods in from another country"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. importare to bring in, to occasion, to cause; pref. im- in + portare to bear. Sense 3 comes through F. importer, from the Latin. See Port demeanor.
+
+## impossible
+
+- Record: `im|poss|ible` = in- + pot + -ible; literal "not + able + able to be"; definition "not able to happen or be done"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., fr. L. impossibilis; pref. im- not + possibilis possible. See Possible.
+
+## incisor
+
+- Record: `in|cis|or` = in- + cis + -or; literal "into + cut + that which"; definition "a front tooth used for cutting food"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *incise*): L. incisus, p. p. of incidere to incise: cf. F. inciser. See Incide.
+
+## inclusive
+
+- Record: `in|clus|ive` = in- + clud + -ive; literal "in + shut + tending to"; definition "open to everyone"
+- Reference: MorphoLex word-part data ({<in<(clude)}>ive>): *include* + *-ive*; see *include*.
+
+## indent
+
+- Record: `in|dent` = in- + dent; literal "into + tooth"; definition "to start a line of writing farther in"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. endenten to notch, fit in, OF. endenter, LL. indentare, fr. L. in + dens, dentis, tooth. See Tooth, and cf. Indenture.
+
+## infectious
+
+- Record: `in|fect|ious` = in- + fac + -ous; literal "into + make + full of"; definition "easily passed from one person to another"
+- Reference: MorphoLex word-part data ({<in<(fect)}>ious>): *infect* + *-ious*; see *infection*.
+
+## infinity
+
+- Record: `in|fin|ity` = in- + fin + -ity; literal "not + end + quality of"; definition "something that goes on forever"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. infinitas; pref. in- not + finis boundary, limit, end: cf. F. infinité. See Finite.
+
+## informal
+
+- Record: `in|form|al` = in- + form + -al; literal "not + shape + relating to"; definition "relaxed and friendly, not official"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. in- not + formal.
+
+## inhabit
+
+- Record: `in|habit` = in- + habit; literal "in + live in"; definition "to live in a place"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. enhabiten, OF. enhabiter, L. inhabitare; pref. in- in + habitare to dwell. See Habit.
+
+## inhabitant
+
+- Record: `in|habit|ant` = in- + habit + -ant; literal "in + live in + one who"; definition "a person or animal that lives in a place"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. inhabitans, -antis, p. pr. of inhabitare.
+
+## innovation
+
+- Record: `in|nov|ation` = in- + nov + -ion; literal "into + new + act of"; definition "a new idea, tool or way of doing things"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. innovatio; cf. F. innovation.
+
+## inquiry
+
+- Record: `in|quir|y` = in- + quir + -y; literal "into + ask + act of"; definition "a question, or a search for facts"
+- Reference: Webster's Revised Unabridged Dictionary (1913): See Inquire. Written also enquiry.
+
+## inscribe
+
+- Record: `in|scribe` = in- + scrib; literal "into + write"; definition "to cut or write words on a surface"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. inscribere. See 1st In-, and Scribe.
+
+## insert
+
+- Record: `in|sert` = in- + sert; literal "into + join"; definition "to put something inside something else"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. insertus, p. p. of inserere to insert; pref. in- in + serere to join, connect. See Series.
+
+## instantly
+
+- Record: `in|stant|ly` = in- + stat + -ly; literal "on + stand + in this way"; definition "right away, with no delay"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *instant*): L. instans, -antis, p. pr. of instare to stand upon, to press upon; pref. in- in, on + stare to stand: cf. F. in. See Stand.
+
+## instinct
+
+- Record: `in|stinct` = in- + stinct; literal "in + prick"; definition "something an animal knows how to do without being taught"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. instinctus, p. p. of instinguere to instigate, incite; cf. instigare to instigate. Cf. Instigate, Distinguish.
+
+## institute
+
+- Record: `in|stitute` = in- + stat; literal "in + stand"; definition "a place set up for study or research"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. institutus, p. p. of instituere to place in, to institute, to instruct; pref. in- in + statuere to cause to stand, to set. See Statute.
+
+## instruct
+
+- Record: `in|struct` = in- + struct; literal "into + build"; definition "to teach someone or tell them what to do"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. instructus, p. p. of instruere to furnish, provide, construct, instruct; pref. in- in, struere. See Structure.
+
+## interact
+
+- Record: `inter|act` = inter- + act; literal "between + do"; definition "to talk to or work with one another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. inter- + act. Cf. Entr'acte.
+
+## interaction
+
+- Record: `inter|act|ion` = inter- + act + -ion; literal "between + do + act of"; definition "talking or working with one another"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *interact*): Pref. inter- + act. Cf. Entr'acte.
+
+## interactive
+
+- Record: `inter|act|ive` = inter- + act + -ive; literal "between + do + tending to"; definition "letting you and a computer or person respond to each other"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *interact*): Pref. inter- + act. Cf. Entr'acte.
+
+## interjection
+
+- Record: `inter|ject|ion` = inter- + ject + -ion; literal "between + throw + act of"; definition "a short word such as Wow! or Ouch! that shows feeling"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. interjectio: cf. F. interjection. See Interject.
+
+## intermediate
+
+- Record: `inter|medi|ate` = inter- + med + -ate; literal "between + middle + having"; definition "in the middle between beginner and advanced"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. inter- + mediate: cf. F. intermédiat.
+
+## international
+
+- Record: `inter|nation|al` = inter- + nat + -al; literal "between + born + relating to"; definition "to do with two or more countries"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. inter- + national: cf. F. international.
+
+## intersect
+
+- Record: `inter|sect` = inter- + sect; literal "between + cut"; definition "to cross or meet at a point"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. intersectus, p. p. of intersecare to intersect; inter + secare to cut. See Section.
+
+## intersection
+
+- Record: `inter|sect|ion` = inter- + sect + -ion; literal "between + cut + act of"; definition "a place where roads or lines cross"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. intersectio: cf. F. intersection.
+
+## introduce
+
+- Record: `intro|duce` = intro- + duc; literal "inward + lead"; definition "to help people meet for the first time"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. introducere, introductum; intro within + ducere to lead. See Intro-, and Duke.
+
+## introduction
+
+- Record: `intro|duct|ion` = intro- + duc + -ion; literal "inward + lead + act of"; definition "the first part of a book, or the act of helping people meet"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. introductio: cf. F. introduction. See Introduce.
+
+## introspection
+
+- Record: `intro|spect|ion` = intro- + spec + -ion; literal "inward + look + act of"; definition "thinking about your own thoughts and feelings"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *introspect*): L. introspectus, p. p. introspicere to look into; intro within + specere to look. See Spy.
+
+## introvert
+
+- Record: `intro|vert` = intro- + vert; literal "inward + turn"; definition "a person who gets energy from quiet time alone more than from being with lots of people"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. intro- + L. vertere, versum, to turn.
+
+## inventor
+
+- Record: `in|vent|or` = in- + ven + -or; literal "into + come + one who"; definition "a person who makes something that never existed before"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *invent*): L. inventus, p. p. of invenire to come upon, to find, invent; pref. in- in + venire to come, akin to E. come: cf. F. inventer. See Come.
+
+## invest
+
+- Record: `in|vest` = in- + vest; literal "into + clothes"; definition "to put in money or time to get more back later"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. investire, investitum; pref. in- in + vestire to clothe, fr. vestis clothing: cf. F. investir. See Vest.
+
+## investment
+
+- Record: `in|vest|ment` = in- + vest + -ment; literal "into + clothes + result of"; definition "money put in to earn more back"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *invest*): L. investire, investitum; pref. in- in + vestire to clothe, fr. vestis clothing: cf. F. investir. See Vest.
+
+## judicial
+
+- Record: `jud|icial` = jud + -al; literal "judge + relating to"; definition "to do with judges and courts of law"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. judicialis, fr. judicium judgment, fr. judex judge: cf. OF. judicial. See Judge.
+
+## juror
+
+- Record: `jur|or` = jur + -or; literal "swear + one who"; definition "a member of a jury in a court"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. jureur one who takes oath, L. jurator a swearer, fr. jurare, jurari, to swear. See Jury, n.
+
+## justice
+
+- Record: `just|ice` = just + -ice; literal "right + state of"; definition "fair treatment under the law"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., fr. L. justitia, fr. justus just. See Just, a.
+
+## justify
+
+- Record: `just|ify` = just + -fy; literal "right + to make"; definition "to give a good reason for something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. justifier, L. justificare; justus just + - ficare (in comp.) to make. See Just, a., and -fy.
+
+## justly
+
+- Record: `just|ly` = just + -ly; literal "right + in this way"; definition "in a fair and right way"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *just*): F. juste, L. justus, fr. jus right, law, justice; orig., that which is fitting; akin to Skr. yu to join. Cf. Injury, Judge, Jury, Giusto.
+
+## kilometer
+
+- Record: `kilo|meter` = kilo- + meter; literal "thousand + measure"; definition "a unit of distance equal to 1,000 meters, a little more than half a mile"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. kilometre. See Kilogram, and Meter.
+
+## language
+
+- Record: `langu|age` = lingu + -age; literal "tongue + result of"; definition "the words people use to speak and write"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. langage, F. langage, fr. L. lingua the tongue, hence speech, language; akin to E. tongue. See Tongue, cf. Lingual.
+
+## lateral
+
+- Record: `later|al` = later + -al; literal "side + relating to"; definition "at, from or toward the side"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. lateralis, fr. latus, lateris, side: cf. F.latéral.
+
+## legal
+
+- Record: `leg|al` = leg + -al; literal "law + relating to"; definition "allowed by the law"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. legalis, fr. lex, legis, law; prob. orig., that which lies or is fixed (cf. L. lectus bed), and if so akin to E. lie, law: cf. F. légal. Cf. Lie to be prostrate, Loyal, Leal.
+
+## legible
+
+- Record: `leg|ible` = lect + -ible; literal "read + able to be"; definition "clear enough to read"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. legibilis, fr. legere to read: cf. OF. legible. See Legend.
+
+## lever
+
+- Record: `lev|er` = lev + -er; literal "lift + that which"; definition "a bar used to lift or move something heavy"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. levour, OF. leveor, prop., a lifter, fr. F. lever to raise, L. levare; akin to levis light in weight, E. levity, and perh. to E. light not heavy: cf. F. levier. Cf. Alleviate, Elevate, ...
+
+## liberty
+
+- Record: `liber|ty` = liber + -ity; literal "free + state of"; definition "the freedom to live, speak and think as you choose"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. liberte, F. liberté, fr. L. libertas, fr. liber free. See Liberal.
+
+## limitless
+
+- Record: `limit|less` = limit + -less; literal "edge + without"; definition "having no end or limit"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *limit*): From L. limes, limitis: cf. F.limite; -or from E. limit, v. See Limit, v. t.
+
+## linguist
+
+- Record: `lingu|ist` = lingu + -ist; literal "tongue + one who"; definition "a person who studies languages"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. lingua tongue, speech, language: cf. F. linguiste.
+
+## literacy
+
+- Record: `liter|acy` = liter + -cy; literal "letter + state of"; definition "being able to read and write"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *literate*): L. litteratus, literatus. See Letter.
+
+## literal
+
+- Record: `liter|al` = liter + -al; literal "letter + relating to"; definition "meaning exactly what the words say"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. litéral, littéral, L. litteralis, literalis, fr. littera, litera, a letter. See Letter.
+
+## literary
+
+- Record: `liter|ary` = liter + -ary; literal "letter + relating to"; definition "to do with books and writing"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. litterarius, literarius,fr. littera, litera, a letter: cf. F. littéraire. See Letter.
+
+## logic
+
+- Record: `log|ic` = log + -ic; literal "reason + relating to"; definition "a clear and sensible way of thinking"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. logike, F. logique, L. logica, logice, Gr. Legend.
+
+## longitude
+
+- Record: `long|itude` = long + -tude; literal "long + state of"; definition "distance east or west on a map, measured in degrees"
+- Reference: Online Etymology Dictionary, [longitude](https://www.etymonline.com/word/longitude): Latin longitudo "length", from longus "long".
+
+## magnify
+
+- Record: `magn|ify` = magn + -fy; literal "large + to make"; definition "to make something look bigger"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. magnifien, F. magnifier, L. magnificare. See Magnific.
+
+## magnitude
+
+- Record: `magn|itude` = magn + -tude; literal "great + state of"; definition "how big or strong something is"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. magnitudo, from magnus great. See Master, and cf. Maxim.
+
+## malice
+
+- Record: `mal|ice` = mal + -ice; literal "bad + state of"; definition "the wish to hurt someone"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. malice, fr. L. malitia, from malus bad, ill, evil, prob. orig., dirty, black; cf. Gr. mala dirt. Cf. Mauger.
+
+## marine
+
+- Record: `mar|ine` = mar + -ine; literal "sea + relating to"; definition "living in the sea or to do with the sea"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. marinus, fr. mare the sea: cf. F. marin. See Mere a pool.
+
+## mechanic
+
+- Record: `mechan|ic` = mechan + -ic; literal "machine + one who"; definition "a person who fixes machines"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. mécanique, L. mechanicus, Gr. Machine.
+
+## medical
+
+- Record: `medic|al` = medic + -al; literal "heal + relating to"; definition "to do with doctors and medicine"
+- Reference: Webster's Revised Unabridged Dictionary (1913): LL. medicalis, L. medicus belonging to healing, fr. mederi to heal; cf. Zend madha medical science, wisdom, gr. mind: cf. F. médical.
+
+## medication
+
+- Record: `medic|ation` = medic + -ion; literal "heal + act of"; definition "medicine taken for an illness"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. medicatio: cf. F. médication.
+
+## medicine
+
+- Record: `medic|ine` = medic + -ine; literal "heal + relating to"; definition "something you take to feel better when you are ill"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. medicina (sc. ars), fr. medicinus medical, fr. medicus: cf. F. médecine. See Medical.
+
+## medium
+
+- Record: `med|ium` = med + -um; literal "middle + thing"; definition "in the middle between small and large"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. medium the middle, fr. medius middle. See Mid, and cf. Medius.
+
+## memorial
+
+- Record: `memor|ial` = memor + -al; literal "remember + relating to"; definition "something built to help people remember a person or event"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. mémorial, L. memorialis, fr. memoria. See Memory.
+
+## memorize
+
+- Record: `memor|ize` = memor + -ize; literal "remember + to make"; definition "to learn something so you know it by heart"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *memory*): OE. memorie, OF. memoire, memorie, F. mémoire, L. memoria, fr. memor mindful; cf. mora delay. Cf. Demur, Martyr, Memoir, Remember.
+
+## memory
+
+- Record: `memor|y` = memor + -y; literal "remember + state of"; definition "the power to remember things"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. memorie, OF. memoire, memorie, F. mémoire, L. memoria, fr. memor mindful; cf. mora delay. Cf. Demur, Martyr, Memoir, Remember.
+
+## mental
+
+- Record: `ment|al` = ment + -al; literal "mind + relating to"; definition "done in the mind or having to do with the mind, as in mental math"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., fr. L. mentalis, fr. mens, mentis, the mind; akin to E. mind. See Mind.
+
+## metric
+
+- Record: `metr|ic` = meter + -ic; literal "measure + relating to"; definition "to do with the system of meters and grams"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. metricus, Gr. métrique. See Meter rhythm.
+
+## microphone
+
+- Record: `micro|phone` = micro- + phon; literal "very small + sound"; definition "a tool that picks up sound to make it louder or record it"
+- Reference: Online Etymology Dictionary, [microphone](https://www.etymonline.com/word/microphone): micro- "small" + phōnē "sound".
+
+## microscope
+
+- Record: `micro|scope` = micro- + scop; literal "very small + look"; definition "a tool that makes tiny things look bigger"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Micro- + -scope.
+
+## microscopic
+
+- Record: `micro|scop|ic` = micro- + scop + -ic; literal "very small + look + relating to"; definition "too small to see without a microscope"
+- Reference: MorphoLex word-part data ({<micro<(scope)}>ic>): *microscope* + *-ic*; see *microscope*.
+
+## migrant
+
+- Record: `migr|ant` = migr + -ant; literal "move + one who"; definition "a person or animal that moves from place to place"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. migrans, p. pr. of migrare. See Migrate.
+
+## migrate
+
+- Record: `migr|ate` = migr + -ate; literal "move + to make"; definition "to move from one place to another, as birds do each season"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. migratus, p. p. of migrare to migrate, transfer.
+
+## migration
+
+- Record: `migr|ation` = migr + -ion; literal "move + act of"; definition "the movement of animals or people from one place to another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. migratio: cf. F. migration.
+
+## minimal
+
+- Record: `minim|al` = min + -al; literal "small + relating to"; definition "very small in amount"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *minim*): F. minime, L. minimus the least, smallest, a superl. of minor: cf. It. minima a note in music. See Minor, and cf. Minimum.
+
+## minimize
+
+- Record: `minim|ize` = min + -ize; literal "small + to make"; definition "to make something as small as possible"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *minim*): F. minime, L. minimus the least, smallest, a superl. of minor: cf. It. minima a note in music. See Minor, and cf. Minimum.
+
+## minimum
+
+- Record: `minim|um` = min + -um; literal "small + thing"; definition "the smallest amount that is possible or allowed"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L., fr. minimus. See Minim.
+
+## mirage
+
+- Record: `mir|age` = mir + -age; literal "wonder + result of"; definition "something you seem to see in hot places that is not really there"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., fr. mirer to look at carefully, to aim, se mirer to look at one's self in a glass, to reflect, to be reflected, LL. mirare to look at. See Mirror.
+
+## misplace
+
+- Record: `mis|place` = mis- + plac; literal "wrongly + place"; definition "to lose something by putting it in the wrong place"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *place*): F., fr. L. platea a street, an area, a courtyard, from Gr. platei^a a street, properly fem. of platys, flat, broad; akin to Skr. prsthu, Lith. platus. Cf. Flawn, Piazza, Plate, Plaza.
+
+## misuse
+
+- Record: `mis|use` = mis- + us; literal "wrongly + use"; definition "to use something badly or for the wrong purpose"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. mésuser. See Mis-, prefix from French, and Use.
+
+## moderate
+
+- Record: `moder|ate` = mod + -ate; literal "measure + having"; definition "not too much and not too little"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. moderatus, p.p. of moderate, moderati, to moderate, regulate, control, fr. modus measure. See Mode.
+
+## monitor
+
+- Record: `monit|or` = mon + -or; literal "warn + one who"; definition "a screen that shows information; also, a person or device that keeps watch over something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L., fr. monere. See Monition, and cf. Mentor.
+
+## monologue
+
+- Record: `mono|logue` = mono- + log; literal "one + word"; definition "a long speech by one person"
+- Reference: Online Etymology Dictionary, [monologue](https://www.etymonline.com/word/monologue): Greek monos "single, alone" + logos "speech, word".
+
+## monument
+
+- Record: `monu|ment` = mon + -ment; literal "remind + result of"; definition "something built to remind people of a person or event"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., fr. L. monumentum, fr. monere to remind, admonish. See Monition, and cf. Moniment.
+
+## multilingual
+
+- Record: `multi|lingu|al` = multi- + lingu + -al; literal "many + tongue + relating to"; definition "able to speak many languages"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *lingual*): L. lingua tongue: cf. F. lingual. See Tongue, and cf. Language.
+
+## multiplication
+
+- Record: `multi|plic|ation` = multi- + plic + -ion; literal "many + fold + act of"; definition "the math of finding the total of equal groups, as in 3 × 4 = 12"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. multiplicatio: cf. F. multiplication. See Multiply.
+
+## multiply
+
+- Record: `multi|ply` = multi- + plic; literal "many + fold"; definition "to find the total of equal groups, as in 3 × 4 = 12; also, to grow greatly in number"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. multiplier, L. multiplicare, fr. multiplex manifold. See Multitude, Complex.
+
+## multitude
+
+- Record: `mult|itude` = mult + -tude; literal "many + state of"; definition "a very large number of people or things"
+- Reference: Online Etymology Dictionary, [multitude](https://www.etymonline.com/word/multitude): Latin multus "many, much" + -tudo.
+
+## national
+
+- Record: `nation|al` = nat + -al; literal "born + relating to"; definition "to do with a whole country"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *nation*): F. nation, L. natio nation, race, orig., a being born, fr. natus, p.p. of nasci, to be born, for gnatus, gnaci, from the same root as E. kin. *44. See Kin kindred, and cf. Cognate, Natal, ...
+
+## natural
+
+- Record: `natur|al` = nat + -al; literal "born + relating to"; definition "made by nature, not by people"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. naturel, F. naturel, fr. L. naturalis, fr. natura. See Nature.
+
+## nautical
+
+- Record: `naut|ical` = naut + -al; literal "sailor + relating to"; definition "to do with ships, sailors and the sea"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. nauticus, Gr. nautique. See Nave of a church.
+
+## navigate
+
+- Record: `nav|igate` = nav + -ate; literal "ship + to make"; definition "to find the way when traveling"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. navigatus, p.p. of navigare, v.t. & i.; navis ship + agere to move, direct. See Nave, and Agent.
+
+## nonfiction
+
+- Record: `non|fict|ion` = non- + fict + -ion; literal "not + shape + act of"; definition "writing about real people and events"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *fiction*): F. fiction, L. fictio, fr. fingere, fictum to form, shape, invent, feign. See Feign.
+
+## nonverbal
+
+- Record: `non|verb|al` = non- + verb + -al; literal "not + word + relating to"; definition "using looks, gestures or sounds instead of words"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *verbal*): F., fr. L. verbalis. See Verb.
+
+## nonviolent
+
+- Record: `non|viol|ent` = non- + viol + -ent; literal "not + force + being"; definition "peaceful; not hurting anyone, even when trying to change something"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *violent*): Cf. F. violenter.
+
+## normal
+
+- Record: `norm|al` = norm + -al; literal "rule + relating to"; definition "usual and ordinary"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. normalis, fr. norma rule, pattern, carpenter's square; prob. akin to noscere to know; cf. Gr. normal. See Known, and cf. Abnormal, Enormous.
+
+## notable
+
+- Record: `not|able` = not + -able; literal "mark + able to be"; definition "important enough to be noticed"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. notable, L. notabilis, fr. notare to mark, nota mark, note. See 5th Note.
+
+## notice
+
+- Record: `not|ice` = not + -ice; literal "know + act of"; definition "to see something, or a sign that tells people something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., fr. L. notitia a being known, knowledge, fr. noscere, notum, to know. See Know.
+
+## notify
+
+- Record: `not|ify` = not + -fy; literal "know + to make"; definition "to tell someone about something officially"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. notifier, L. notificare; notus known (p. p. of noscere to known) + -ficare (in comp.) to make. See Know, and -fy.
+
+## numeral
+
+- Record: `numer|al` = numer + -al; literal "number + relating to"; definition "a sign that stands for a number, such as 7 or VII"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. numeralis, fr. numerus number: cf. F. numéral. See Number, n.
+
+## numerator
+
+- Record: `numer|ator` = numer + -or; literal "number + that which"; definition "the top number in a fraction"
+- Reference: Online Etymology Dictionary, [numerator](https://www.etymonline.com/word/numerator): from numerus "a number", with an agent suffix.
+
+## numerical
+
+- Record: `numer|ical` = numer + -al; literal "number + relating to"; definition "shown or written in numbers, such as a score of 95"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *number*): OE. nombre, F. nombre, L. numerus; akin to Gr. Numb, Nomad, and cf. Numerate, Numero, Numerous.
+
+## nutrient
+
+- Record: `nutri|ent` = nutr + -ent; literal "feed + that which"; definition "something in food that helps living things grow"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. nutriens, p. pr. of nutrire. See Nourish.
+
+## nutrition
+
+- Record: `nutr|ition` = nutr + -ion; literal "feed + act of"; definition "the food your body needs to grow and stay healthy"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *nutritious*): L. nutricius, nutritius, from nutrix, -icis, a nurse, nutrire to nourish. See Nurse, Nourish.
+
+## observatory
+
+- Record: `ob|serv|atory` = ob- + serv + -ory; literal "toward + watch + place for"; definition "a building where people study stars and planets"
+- Reference: Online Etymology Dictionary, [observatory](https://www.etymonline.com/word/observatory): Latin ob- + servare "to watch, keep safe".
+
+## observer
+
+- Record: `ob|serv|er` = ob- + serv + -er; literal "toward + watch + one who"; definition "a person who watches something"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *observe*): L.observare, observatum; ob (see Ob-) + servare to save, preserve, keep, heed, observe: cf.F. observer. See Serve.
+
+## obvious
+
+- Record: `ob|vi|ous` = ob- + via + -ous; literal "against + way + having"; definition "easy to see or understand"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. obvius; ob (see Ob-) + via way. See Voyage.
+
+## omnivore
+
+- Record: `omn|ivore` = omni + -vore; literal "all + eater of"; definition "an animal that eats both plants and meat"
+- Reference: Online Etymology Dictionary, [omnivore](https://www.etymonline.com/word/omnivore): formed from omnivorous on the model of carnivore.
+
+## option
+
+- Record: `opt|ion` = opt + -ion; literal "choose + act of"; definition "something you can choose"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. optio; akin to optare to choose, wish, optimus best, and perh. to E. apt: cf. F. option.
+
+## oral
+
+- Record: `or|al` = or + -al; literal "mouth + relating to"; definition "spoken, or to do with the mouth"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. os, oris, the mouth, akin to Skr. as. Cf. Adore, Orison, Usher.
+
+## orderly
+
+- Record: `order|ly` = ordin + -ly; literal "order + in this way"; definition "neat and well arranged"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *order*): OE. ordre, F. ordre, fr. L. ordo, ordinis. Cf. Ordain, Ordinal.
+
+## pacify
+
+- Record: `pac|ify` = pac + -fy; literal "peace + to make"; definition "to make someone calm and quiet"
+- Reference: Online Etymology Dictionary, [pacify](https://www.etymonline.com/word/pacify): Latin pacificare "to make peace", from pax "peace".
+
+## partial
+
+- Record: `part|ial` = part + -al; literal "share + relating to"; definition "not complete"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., fr. LL. partials, fr. L. pars, gen. partis, a part; cf. (for sense 1) F. partiel. See Part, n.
+
+## partly
+
+- Record: `part|ly` = part + -ly; literal "share + in this way"; definition "to some degree, but not completely"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *part*): F. part, L. pars, gen. partis; cf. parere to bring forth, produce. Cf. Parent, Depart, Parcel, Partner, Party, Portion.
+
+## pathetic
+
+- Record: `path|etic` = path + -ic; literal "feeling + relating to"; definition "making you feel pity"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. patheticus, Gr. pathétique. See Pathos.
+
+## perceive
+
+- Record: `per|ceive` = per- + cap; literal "through + take"; definition "to notice or understand something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. percevoir, perceveir, L. percipere, perceptum; per (see Per-) + capere to take, receive. See Capacious, and cf. Perception.
+
+## perfectly
+
+- Record: `per|fect|ly` = per- + fac + -ly; literal "through + make + in this way"; definition "without any mistake"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *perfect*): OE. parfit, OF. parfit, parfet, parfait, F. parfait, L. perfectus, p.p. of perficere to carry to the end, to perform, finish, perfect; per (see Per-) + facere to make, do. See Fact.
+
+## perimeter
+
+- Record: `peri|meter` = peri- + meter; literal "around + measure"; definition "the distance around the outside of a shape"
+- Reference: Online Etymology Dictionary, [perimeter](https://www.etymonline.com/word/perimeter): peri- "around, about" + metron "measure".
+
+## periscope
+
+- Record: `peri|scope` = peri- + scop; literal "around + look"; definition "a tube with mirrors for seeing over or around things"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. peri- + -scope.
+
+## persuade
+
+- Record: `per|suade` = per- + suad; literal "through + urge"; definition "to get someone to agree or do something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. persuadere, persuasum; per + suadere to advise, persuade: cf. F. persuader. See Per-, and Suasion.
+
+## persuasive
+
+- Record: `per|suas|ive` = per- + suad + -ive; literal "through + urge + tending to"; definition "good at getting people to agree"
+- Reference: Etymological Wordnet (from Wiktionary): traced to *persuasivus*.
+
+## photograph
+
+- Record: `photo|graph` = photo- + graph; literal "light + draw"; definition "a picture made with a camera"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Photo- + -graph.
+
+## photographer
+
+- Record: `photo|graph|er` = photo- + graph + -er; literal "light + draw + one who"; definition "a person who takes pictures with a camera"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *photograph*): Photo- + -graph.
+
+## photography
+
+- Record: `photo|graph|y` = photo- + graph + -y; literal "light + draw + act of"; definition "the art of taking pictures with a camera"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Photo- + -graphy: cf. F. photographie.
+
+## placement
+
+- Record: `place|ment` = plac + -ment; literal "spot + result of"; definition "where something is put"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *place*): F., fr. L. platea a street, an area, a courtyard, from Gr. platei^a a street, properly fem. of platys, flat, broad; akin to Skr. prsthu, Lith. platus. Cf. Flawn, Piazza, Plate, Plaza.
+
+## polygon
+
+- Record: `poly|gon` = poly- + gon; literal "many + angle"; definition "a flat shape with three or more straight sides"
+- Reference: Online Etymology Dictionary, [polygon](https://www.etymonline.com/word/polygon): Greek polys "many" + -gōnos "angled".
+
+## polyphonic
+
+- Record: `poly|phon|ic` = poly- + phon + -ic; literal "many + sound + relating to"; definition "having many sounds playing at once"
+- Reference: Online Etymology Dictionary, [polyphonic](https://www.etymonline.com/word/polyphonic): Greek polys "many" + phōnē "voice, sound".
+
+## popular
+
+- Record: `popul|ar` = popul + -al; literal "people + relating to"; definition "liked by many people"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. popularis, fr. populus people: cf. F. populaire. See People.
+
+## population
+
+- Record: `popul|ation` = popul + -ion; literal "people + state of"; definition "all the people who live in a place"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. populatio: cf. F. population.
+
+## possible
+
+- Record: `poss|ible` = pot + -ible; literal "able + able to be"; definition "able to happen or be done"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., fr. L. possibilis, fr. posse to be able, to have power; potis able, capable + esse to be. See Potent, Am, and cf. Host a landlord.
+
+## postscript
+
+- Record: `post|script` = post- + scrib; literal "after + write"; definition "a note added after the end of a letter"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. postscriptus, (assumed) p. p. of postscribere to write after; post after + scribere to write: cf. F. postscriptum. See Post-, and Scribe.
+
+## precious
+
+- Record: `preci|ous` = prec + -ous; literal "price + having"; definition "worth a lot, or loved very much"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. precious, precius, precios, F. précieux, L. pretiosus, fr. pretium price, worth, value. See Price.
+
+## prediction
+
+- Record: `pre|dict|ion` = pre- + dict + -ion; literal "before + say + act of"; definition "a statement about what will happen later"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. praedictio: cf. F. prédiction.
+
+## preference
+
+- Record: `pre|fer|ence` = pre- + fer + -ence; literal "before + carry + state of"; definition "something you like more than something else"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *prefer*): F. préférer, L. praeferre; prae before + ferre to bear or carry. See 1st Bear.
+
+## preparation
+
+- Record: `pre|par|ation` = pre- + par + -ion; literal "before + get ready + act of"; definition "the things you do to get ready"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. préparation, L. praeparatio. See Prepare.
+
+## prepare
+
+- Record: `pre|pare` = pre- + par; literal "before + get ready"; definition "to make something ready"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. préparer, L. praeparare; prae before + parare to make ready. See Pare.
+
+## prevention
+
+- Record: `pre|vent|ion` = pre- + ven + -ion; literal "before + come + act of"; definition "stopping something before it happens"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Cf. F. prévention.
+
+## previous
+
+- Record: `pre|vi|ous` = pre- + via + -ous; literal "before + way + having"; definition "happening before now"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. praevius going before, leading the way; prae before + via the way. See Voyage.
+
+## privacy
+
+- Record: `priv|acy` = priv + -cy; literal "separate + state of"; definition "being alone and not watched or disturbed"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *private*): L. privatus apart from the state, peculiar to an individual, private, properly p. p. of privare to bereave, deprive, originally, to separate, fr. privus single, private, perhaps originally, ...
+
+## program
+
+- Record: `pro|gram` = pro- + gram; literal "forward + written"; definition "a set of instructions for a computer, or a show"
+- Reference: Etymological Wordnet (from Wiktionary): traced to *programma*.
+
+## programmer
+
+- Record: `pro|gramm|er` = pro- + gram + -er; literal "forward + written + one who"; definition "a person who writes instructions for computers"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *programme*): L. programma a public proclamation, manifesto, Gr. programme. See Graphic.
+
+## progression
+
+- Record: `pro|gress|ion` = pro- + grad + -ion; literal "forward + step + act of"; definition "moving forward step by step"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. progressio: cf. F. progression.
+
+## progressive
+
+- Record: `pro|gress|ive` = pro- + grad + -ive; literal "forward + step + tending to"; definition "moving forward or getting better step by step"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *progress*): L. progressus, from progredi, p. p. progressus, to go forth or forward; pro forward + gradi to step, go: cf. F. progrès. See Grade.
+
+## projectile
+
+- Record: `pro|ject|ile` = pro- + ject + -ile; literal "forward + throw + able to be"; definition "an object that is thrown or shot through the air"
+- Reference: Online Etymology Dictionary, [projectile](https://www.etymonline.com/word/projectile): pro- "forward" + iacere "to throw" + -ile (ability or capacity).
+
+## projector
+
+- Record: `pro|ject|or` = pro- + ject + -or; literal "forward + throw + that which"; definition "a machine that shines pictures onto a screen"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *project*): OF. project, F. projet, fr. L. projectus, p. p. of projicere to project; pro forward + jacere to throw. See Jet a shooting forth, and cf. Projet.
+
+## prologue
+
+- Record: `pro|logue` = pro- + log; literal "forward + word"; definition "an opening part of a book or play"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., fr. L. prologus, fr. Gr. Logic.
+
+## propel
+
+- Record: `pro|pel` = pro- + pel; literal "forward + drive"; definition "to push something forward"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. propellere, propulsum; pro forward + pellere to drive. See Pulse a beating.
+
+## propeller
+
+- Record: `pro|pell|er` = pro- + pel + -er; literal "forward + drive + that which"; definition "a set of spinning blades that moves a boat or plane"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *propel*): L. propellere, propulsum; pro forward + pellere to drive. See Pulse a beating.
+
+## protect
+
+- Record: `pro|tect` = pro- + tect; literal "forward + cover"; definition "to keep someone or something safe"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. protectus, p. p. of protegere, literally, to cover in front; pro before + tegere to cover. See Tegument.
+
+## protection
+
+- Record: `pro|tect|ion` = pro- + tect + -ion; literal "forward + cover + act of"; definition "keeping someone or something safe"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. protectio: cf. F. protection.
+
+## protective
+
+- Record: `pro|tect|ive` = pro- + tect + -ive; literal "forward + cover + tending to"; definition "keeping someone or something safe"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *protect*): L. protectus, p. p. of protegere, literally, to cover in front; pro before + tegere to cover. See Tegument.
+
+## protector
+
+- Record: `pro|tect|or` = pro- + tect + -or; literal "forward + cover + one who"; definition "a person or thing that keeps others safe"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *protect*): L. protectus, p. p. of protegere, literally, to cover in front; pro before + tegere to cover. See Tegument.
+
+## protest
+
+- Record: `pro|test` = pro- + test; literal "forward + witness"; definition "to show that you strongly disagree"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. protester, L. protestari, pro before + testari to be a witness, testis a witness. See Testify.
+
+## protractor
+
+- Record: `pro|tract|or` = pro- + tract + -or; literal "forward + drag + that which"; definition "a tool for measuring and drawing angles"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *protract*): L. protractus, p. p. of protrahere to forth, protract; pro forward + trahere to draw. See Portrait, Portray.
+
+## public
+
+- Record: `publ|ic` = popul + -ic; literal "people + relating to"; definition "open to everyone"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. publicus, poblicus, fr. populus people: cf. F. public. See People.
+
+## punctual
+
+- Record: `punct|ual` = punct + -al; literal "point + relating to"; definition "arriving at the right time"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. ponctuel (cf. Sp.puntual, It. puntuale), from L. punctum point. See Point.
+
+## punctuate
+
+- Record: `punct|uate` = punct + -ate; literal "point + to make"; definition "to add marks such as periods and commas to writing"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *punctual*): F. ponctuel (cf. Sp.puntual, It. puntuale), from L. punctum point. See Point.
+
+## punctuation
+
+- Record: `punct|uation` = punct + -ion; literal "point + act of"; definition "the marks used in writing, such as periods and commas"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *punctuate*): Cf. F. ponctuer. See Punctual.
+
+## pursue
+
+- Record: `pur|sue` = pro- + sequ; literal "forward + follow"; definition "to chase or follow something in order to get it"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. pursuen, porsuen, OF. porsivre, poursuivre, poursuir, F. poursuivre, fr. L. prosequi; pro forward + sequi to follow. See Sue, and cf. Prosecute, Pursuivant.
+
+## quietly
+
+- Record: `quiet|ly` = quiet + -ly; literal "rest + in this way"; definition "without making much noise"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *quiet*): L. quietus, p. p. pf quiescere to rest, keep quiet; akin to quies rest, and prob. to E. while, n. See While, and cf. Coy, a., Quiesce, Quietus, Quit, a., Quite, Requiem.
+
+## radiate
+
+- Record: `radi|ate` = radi + -ate; literal "ray + to make"; definition "to send out light or heat"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. radiatus, p. p. of radiare to furnish with spokes or rays, to radiate, fr. radius. See Radius, Ray a divergent line.
+
+## radiation
+
+- Record: `radi|ation` = radi + -ion; literal "ray + act of"; definition "energy sent out as rays, such as light or X-rays"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. radiatio: cf. F. radiation.
+
+## radiator
+
+- Record: `radi|ator` = radi + -or; literal "ray + that which"; definition "a metal heater that warms a room"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *radiate*): L. radiatus, p. p. of radiare to furnish with spokes or rays, to radiate, fr. radius. See Radius, Ray a divergent line.
+
+## react
+
+- Record: `re|act` = re- + act; literal "back + do"; definition "to act because of something that happened"
+- Reference: Online Etymology Dictionary, [react](https://www.etymonline.com/word/react): re- "back" + act.
+
+## reaction
+
+- Record: `re|act|ion` = re- + act + -ion; literal "back + do + act of"; definition "what you do or feel because of something else"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Cf. F. réaction.
+
+## realism
+
+- Record: `real|ism` = real + -ism; literal "true + belief in"; definition "showing things in art or stories as they really are"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *real*): Sp., fr. real royal, L. regalis. See Regal, and cf. Ree a coin.
+
+## realist
+
+- Record: `real|ist` = real + -ist; literal "true + one who"; definition "a person who sees things as they really are"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *real*): Sp., fr. real royal, L. regalis. See Regal, and cf. Ree a coin.
+
+## reality
+
+- Record: `real|ity` = real + -ity; literal "true + state of"; definition "what is true and really exists"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Cf. F. réalité, LL. realitas. See 3d Real. and cf. 2d Realty.
+
+## realize
+
+- Record: `real|ize` = real + -ize; literal "true + to make"; definition "to suddenly understand something"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *real*): Sp., fr. real royal, L. regalis. See Regal, and cf. Ree a coin.
+
+## really
+
+- Record: `real|ly` = real + -ly; literal "true + in this way"; definition "truly, or very much"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *real*): Sp., fr. real royal, L. regalis. See Regal, and cf. Ree a coin.
+
+## receive
+
+- Record: `re|ceive` = re- + cap; literal "back + take"; definition "to get something that is given or sent to you"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. receiver, recevoir, F. recevoir, fr. L. recipere; pref. re- re- + capere to take, seize. See See Capable, Heave, and cf. Receipt, Reception, Recipe.
+
+## reclaim
+
+- Record: `re|claim` = re- + clam; literal "back + shout"; definition "to get back something that was yours"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. réclamer, L. reclamare, reclamatum, to cry out against; pref. re- re- + clamare to call or cry aloud. See Claim.
+
+## recognize
+
+- Record: `re|cogn|ize` = re- + cogn + -ize; literal "again + know + to make"; definition "to know someone or something you have seen before"
+- Reference: Webster's Revised Unabridged Dictionary (1913): From Recognizance; see Cognition, and cf. Reconnoiter. Written also recognise.
+
+## recreation
+
+- Record: `re|cre|ation` = re- + cre + -ion; literal "again + make + act of"; definition "fun things you do when you are not working"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. récréation, L. recreatio.
+
+## recycle
+
+- Record: `re|cycle` = re- + cycl; literal "again + circle"; definition "to use something again instead of throwing it away"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *cycle*): F. ycle, LL. cyclus, fr. Gr. cakra wheel, circle. See Wheel.
+
+## refract
+
+- Record: `re|fract` = re- + fract; literal "back + break"; definition "to bend light as it passes through glass or water"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. refractus, p. p. of refringere; pref. re- re- + frangere to break: cf. F. réfracter. SEe FRacture, and cf. Refrain, n.
+
+## refraction
+
+- Record: `re|fract|ion` = re- + fract + -ion; literal "back + break + act of"; definition "the bending of light as it passes through glass or water"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. réfraction.
+
+## refund
+
+- Record: `re|fund` = re- + fus; literal "back + pour"; definition "money given back to you"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. refundere; pref. re- re- + fundere to pour: cf. F. refondre, refonder. See Fuse to melt, and cf. Refound to cast again, 1st Refuse.
+
+## relate
+
+- Record: `re|late` = re- + lat; literal "back + carry"; definition "to connect one thing with another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. relater to recount, LL. relatare, fr. L. relatus, used as p. p. of referre. See Elate, and cf. Refer.
+
+## relative
+
+- Record: `re|lat|ive` = re- + lat + -ive; literal "back + carry + relating to"; definition "a member of your family"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. relatif, L. relativus. See Relate.
+
+## relieve
+
+- Record: `re|lieve` = re- + lev; literal "back + lift"; definition "to make pain or worry go away"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. releven, F. relever to raise again, discharge, relieve, fr. L. relevare to lift up, raise, make light, relieve; pref. re- re- + levare to raise, fr. levis light. See Levity, and cf. ...
+
+## relocate
+
+- Record: `re|loc|ate` = re- + loc + -ate; literal "again + place + to make"; definition "to move to a new place"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *locate*): L. locatus, p. p. of locare to place, fr. locus place. See Local.
+
+## renovate
+
+- Record: `re|nov|ate` = re- + nov + -ate; literal "again + new + to make"; definition "to repair a building and make it like new"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. renovatus, p. p. of renovare;pref. re- re- + novare to make new, fr. novus new. See New, and Renew.
+
+## repair
+
+- Record: `re|pair` = re- + par; literal "again + get ready"; definition "to fix something that is broken"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. réparer, L. reparare; pref. re- re- + parare to prepare. See Pare, and cf. Reparation.
+
+## repeat
+
+- Record: `re|peat` = re- + pet; literal "again + seek"; definition "to say or do something again"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. répéter, L. repetere; pref. re- re- + petere to fall upon, attack. See Petition.
+
+## repel
+
+- Record: `re|pel` = re- + pel; literal "back + drive"; definition "to push something away"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. repellere, repulsum; pref. re- re- + pellere to drive. See Pulse a beating, and cf. Repulse, Repeal.
+
+## repetition
+
+- Record: `re|petit|ion` = re- + pet + -ion; literal "again + seek + act of"; definition "saying or doing something again and again"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. repetitio: cf. F. répétition. See Repeat.
+
+## replace
+
+- Record: `re|place` = re- + plac; literal "back + spot"; definition "to put something new in the place of another thing"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. re- + place: cf. F. replacer.
+
+## reputation
+
+- Record: `re|put|ation` = re- + put + -ion; literal "again + think + act of"; definition "what people think about someone"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. réputation, L. reputatio a reckoning, consideration. See Repute, v. t.
+
+## respectful
+
+- Record: `re|spect|ful` = re- + spec + -ful; literal "back + look + full of"; definition "polite and showing respect"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *respect*): L. respectare, v. intens. from respicere, respectum, to look back, respect; pref. re- re- + specere, spicere, to look, to view: cf. F. respecter. See Spy, and cf. Respite.
+
+## restrict
+
+- Record: `re|strict` = re- + strict; literal "back + tighten"; definition "to put a limit on something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. restrictus, p. p. of restringere. See Restrain.
+
+## resume
+
+- Record: `re|sume` = re- + sum; literal "again + take"; definition "to begin again after a stop"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. resumere, resumptum; pref. re- re- + sumere to take: cf. F. résumer. See Assume, Redeem.
+
+## retain
+
+- Record: `re|tain` = re- + ten; literal "back + hold"; definition "to keep something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. retainir, L. retinere; pref. re- re- + tenere to hold, keep. See Tenable, and cf. Rein of a bridle, Retention, Retinue.
+
+## retroactive
+
+- Record: `retro|act|ive` = retro- + act + -ive; literal "backward + do + tending to"; definition "taking effect from a date in the past"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Cf. F. rétroactif.
+
+## retrospect
+
+- Record: `retro|spect` = retro- + spec; literal "backward + look"; definition "a look back at the past"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. retrospicere; retro back + specere, spectum, to look. See Spy, and cf. Expect.
+
+## revival
+
+- Record: `re|viv|al` = re- + vit + -al; literal "again + life + act of"; definition "when something becomes popular or active again"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *revive*): F. revivere, L. revivere; pref. re- re- + vivere to live. See Vivid.
+
+## revolve
+
+- Record: `re|volve` = re- + volv; literal "back + roll"; definition "to turn around a center point"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. revolvere, revolutum; pref. re- re- + volvere to roll, turn round. See Voluble, and cf. Revolt, revolution.
+
+## sanitary
+
+- Record: `sanit|ary` = san + -ary; literal "healthy + relating to"; definition "clean and free from germs"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. sanitas health: cf. F. sanitaire. See Sanity.
+
+## sanitize
+
+- Record: `sanit|ize` = san + -ize; literal "healthy + to make"; definition "to clean something so that it has no germs"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *sanity*): L. saniras, from sanus sound, healthy. See Sane.
+
+## secure
+
+- Record: `se|cure` = se- + cur; literal "without + care"; definition "safe and well protected"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. securus; pref. se- without + cura care. See Cure care, and cf. Sure, a.
+
+## segment
+
+- Record: `seg|ment` = sect + -ment; literal "cut + result of"; definition "one of the parts into which something is divided"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. segmentum, fr. secare to cut, cut off: cf. F. segment. See Saw a cutting instrument.
+
+## semicircle
+
+- Record: `semi|circle` = semi- + circ; literal "half + circle"; definition "half of a circle"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *circle*): OE. cercle, F. cercle, fr. L. circulus (Whence also AS. circul), dim. of circus circle, akin to Gr. Circus, Circum- .
+
+## senseless
+
+- Record: `sense|less` = sens + -less; literal "feel + without"; definition "having no meaning or purpose"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *sense*): L. sensus, from sentire, sensum, to perceive, to feel, from the same root as E. send; cf. OHG. sin sense, mind, sinnan to go, to journey, G. sinnen to meditate, to think: cf. F. sens. For ...
+
+## service
+
+- Record: `serv|ice` = serv + -ice; literal "serve + act of"; definition "work done to help others"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. servise, OF. servise, service, F. service, from L. servitium. See Serve.
+
+## similar
+
+- Record: `simil|ar` = simil + -al; literal "like + relating to"; definition "almost the same"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. similaire, fr. L. similis like, similar. See Same, a., and cf. Simulate.
+
+## simulate
+
+- Record: `simul|ate` = simil + -ate; literal "like + to make"; definition "to copy how something looks, feels or works"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. simulatus, p. p. of simulare to simulate; akin to simul at the same time, together, similis like. See Similar, and cf. Dissemble, Semblance.
+
+## simulation
+
+- Record: `simul|ation` = simil + -ion; literal "like + act of"; definition "a model that copies how something real works"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. simulation, L. simulatio.
+
+## simulator
+
+- Record: `simul|ator` = simil + -or; literal "like + that which"; definition "a machine that copies the feel of something, such as flying a plane"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *simulate*): L. simulatus, p. p. of simulare to simulate; akin to simul at the same time, together, similis like. See Similar, and cf. Dissemble, Semblance.
+
+## social
+
+- Record: `soci|al` = soci + -al; literal "companion + relating to"; definition "to do with people living or being together"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. socialis, from socius a companion; akin to sequi to follow: cf. F. social. See Sue to follow.
+
+## society
+
+- Record: `soci|ety` = soci + -ity; literal "companion + state of"; definition "people living together with shared rules"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. societas, fr. socius a companion: cf. F. société. See Social.
+
+## solitude
+
+- Record: `sol|itude` = sol + -tude; literal "alone + state of"; definition "the state of being alone"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., from L. solitudo, solus alone. See Sole, a.
+
+## spectator
+
+- Record: `spect|ator` = spec + -or; literal "look + one who"; definition "a person who watches an event"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. spectator: cf. F. spectateur. See Spectacle.
+
+## spherical
+
+- Record: `spher|ical` = sphere + -al; literal "ball + relating to"; definition "shaped like a ball"
+- Reference: Etymological Wordnet (from Wiktionary): traced to *sphericus*.
+
+## submarine
+
+- Record: `sub|mar|ine` = sub- + mar + -ine; literal "under + sea + relating to"; definition "a ship that can travel underwater"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *marine*): L. marinus, fr. mare the sea: cf. F. marin. See Mere a pool.
+
+## submerge
+
+- Record: `sub|merge` = sub- + merg; literal "under + plunge"; definition "to go or put something under water"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. submergere, submersum; sub under + mergere to plunge: cf. F. submerger. See Merge.
+
+## submission
+
+- Record: `sub|miss|ion` = sub- + mit + -ion; literal "under + send + act of"; definition "giving in, or something handed in to be judged"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. submissio a letting down, lowering: cf. F. soumission.
+
+## subscribe
+
+- Record: `sub|scribe` = sub- + scrib; literal "under + write"; definition "to sign up to get something regularly"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. subscribere, subscriptum; sub under + scribere to write: cf. F. souscrire. See Scribe.
+
+## substitute
+
+- Record: `sub|stitute` = sub- + stat; literal "under + stand"; definition "a person or thing that takes the place of another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. substitutus, p.p. of substituere to put under, put in the place of; sub under + statuere to put, place: cf. F. substitut. See Statute.
+
+## subtract
+
+- Record: `sub|tract` = sub- + tract; literal "under + pull"; definition "to take one number away from another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. subtractus, p.p. of subtrahere to draw from beneath, withdraw, remove; sub under + trahere to draw. See Trace, v. t., and cf. Substract.
+
+## subtraction
+
+- Record: `sub|tract|ion` = sub- + tract + -ion; literal "under + pull + act of"; definition "taking one number away from another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. subtractio a drawing back. See Subtract, and cf. Substraction.
+
+## suburb
+
+- Record: `sub|urb` = sub- + urb; literal "under + city"; definition "an area of homes at the edge of a city"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. suburbium; sub under, below, near + urbs a city. See Urban.
+
+## suggest
+
+- Record: `sug|gest` = sub- + gest; literal "under + carry"; definition "to offer an idea for someone to think about"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. suggestus, p.p. of suggerere to put under, furnish, suggest; sub under + gerere to carry, to bring. See Jest.
+
+## suggestion
+
+- Record: `sug|gest|ion` = sub- + gest + -ion; literal "under + carry + act of"; definition "an idea offered for someone to think about"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. suggestion, L. suggestio.
+
+## supersonic
+
+- Record: `super|son|ic` = super- + son + -ic; literal "above + sound + relating to"; definition "faster than the speed of sound"
+- Reference: Etymological Wordnet (from Wiktionary): traced to *sonus*, *sono*.
+
+## superstition
+
+- Record: `super|stit|ion` = super- + stat + -ion; literal "above + stand + state of"; definition "a belief in magic, luck or the supernatural"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. superstition, L. superstitio, originally, a standing still over or by a thing; hence, amazement, wonder, dread, especially of the divine or supernatural, fr. superstare to stand over; ...
+
+## supply
+
+- Record: `sup|ply` = sub- + ple; literal "under + fill"; definition "to give what is needed, or an amount ready to use"
+- Reference: Webster's Revised Unabridged Dictionary (1913): For older supploy, F. suppléer, OF. also supployer, (assumed) LL. suppletare, from L. supplere, suppletum; sub under + plere to fill, akin to plenus full. See Plenty.
+
+## supporter
+
+- Record: `sup|port|er` = sub- + port + -er; literal "under + carry + one who"; definition "a person who helps or cheers for someone"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *support*): F. supporter, L. supportare to carry on, to convey, in LL., to support, sustain; sub under + portare to carry. See Port demeanor.
+
+## suspect
+
+- Record: `su|spect` = sub- + spec; literal "under + look"; definition "to think someone may be guilty, or a person who may be"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. suspectus, p.p. of suspicere to look up, admire, esteem, to look at secretly or askance, to mistrust; sub under + specere to look: cf. F. suspect suspected, suspicious. See Spy, and cf. ...
+
+## suspense
+
+- Record: `sus|pense` = sub- + pend; literal "under + hang"; definition "worry or excitement about what will happen next"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. suspens, L. suspensus, p.p. of suspendere. See Suspend.
+
+## suspicious
+
+- Record: `su|spic|ious` = sub- + spec + -ous; literal "under + look + full of"; definition "feeling or causing distrust"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. suspecious; cf. L. suspiciosus. See Suspicion.
+
+## symmetry
+
+- Record: `sym|metr|y` = syn- + meter + -y; literal "together + measure + state of"; definition "when two halves match exactly"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. symmetria, Gr. symétrie. See Syn-, and Meter rhythm.
+
+## sympathy
+
+- Record: `sym|path|y` = syn- + path + -y; literal "together + feeling + state of"; definition "a feeling of sorrow for someone else's trouble"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. sympathie, L. sympathia, Gr. Syn-, and Pathos.
+
+## symphony
+
+- Record: `sym|phon|y` = syn- + phon + -y; literal "together + sound + state of"; definition "a long piece of music for an orchestra"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. symphonie (cf. It. sinfonia), L. symphonia, Gr. Phonetic.
+
+## synonym
+
+- Record: `syn|onym` = syn- + nym; literal "together + name"; definition "a word that means the same as another word"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. synonyme, L. synonyma, pl. of synonymum, Gr. Synonymous.
+
+## tactful
+
+- Record: `tact|ful` = tact + -ful; literal "touch + full of"; definition "careful not to hurt someone's feelings"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *tact*): L. tactus a touching, touch, fr. tangere, tactum, to touch: cf. F. tact. See Tangent.
+
+## tactless
+
+- Record: `tact|less` = tact + -less; literal "touch + without"; definition "saying things that hurt feelings without meaning to"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *tact*): L. tactus a touching, touch, fr. tangere, tactum, to touch: cf. F. tact. See Tangent.
+
+## technical
+
+- Record: `techn|ical` = techn + -al; literal "skill + relating to"; definition "to do with machines, science or special skills"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *technic*): See Technical, a.
+
+## telegram
+
+- Record: `tele|gram` = tele- + gram; literal "far + written"; definition "a message sent by electric signals over a wire"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Gr. -gram.
+
+## telegraph
+
+- Record: `tele|graph` = tele- + graph; literal "far + write"; definition "an old machine that sent messages along a wire"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Gr. toli) + -graph: cf. F. télégraphe. See Graphic.
+
+## telepathy
+
+- Record: `tele|path|y` = tele- + path + -y; literal "far + feeling + state of"; definition "reading another person's thoughts in stories"
+- Reference: Online Etymology Dictionary, [telepathy](https://www.etymonline.com/word/telepathy): tele- + -pathy "feeling": "feeling from afar".
+
+## telephone
+
+- Record: `tele|phone` = tele- + phon; literal "far + sound"; definition "a machine that lets you talk to someone far away"
+- Reference: Online Etymology Dictionary, [telephone](https://www.etymonline.com/word/telephone): from télé- "far" + phōnē "sound, voice".
+
+## teleport
+
+- Record: `tele|port` = tele- + port; literal "far + carry"; definition "to move someone instantly to a distant place, in stories"
+- Reference: Online Etymology Dictionary, [teleport](https://www.etymonline.com/word/teleport): tele- "far" + the ending of transport.
+
+## telescope
+
+- Record: `tele|scope` = tele- + scop; literal "far + look"; definition "a tool that makes far things look closer and bigger"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Gr. télescope. See Telegraph, and -scope.
+
+## television
+
+- Record: `tele|vis|ion` = tele- + vid + -ion; literal "far + see + act of"; definition "a machine that shows pictures and sound sent from far away"
+- Reference: Online Etymology Dictionary, [television](https://www.etymonline.com/word/television): tele- "far" + vision, from Latin visionem "sight, thing seen".
+
+## tendency
+
+- Record: `tend|ency` = tend + -cy; literal "stretch + state of"; definition "a habit of acting or happening in a particular way"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. tendents, -entis, p.pr. of tendere: cf. F. tendance. See Tend to move.
+
+## terminate
+
+- Record: `termin|ate` = term + -ate; literal "end + to make"; definition "to bring something to an end"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. terminatus, p.p. of terminare. See Term.
+
+## terrarium
+
+- Record: `terr|arium` = terr + -arium; literal "land + place for"; definition "a glass box for growing plants or keeping small animals"
+- Reference: Online Etymology Dictionary, [terrarium](https://www.etymonline.com/word/terrarium): Latin terra "land", with -arium taken from aquarium.
+
+## testify
+
+- Record: `test|ify` = test + -fy; literal "witness + to make"; definition "to say in court what you saw or know"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OF. testifier, L. testificari; testis a witness + -ficare (in comp.) to make. See -fy, and cf. Attest, Contest, Detest, Protest, Testament.
+
+## texture
+
+- Record: `text|ure` = text + -ure; literal "weave + result of"; definition "the way something feels when you touch it"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. textura, fr. texere, textum, to weave: cf. F. texture. See Text.
+
+## thermal
+
+- Record: `therm|al` = therm + -al; literal "heat + relating to"; definition "relating to heat, or made to keep heat in, like thermal socks"
+- Reference: Online Etymology Dictionary, [thermal](https://www.etymonline.com/word/thermal): Greek thermē "heat".
+
+## thermometer
+
+- Record: `thermo|meter` = thermo- + meter; literal "heat + measure"; definition "a tool that measures temperature"
+- Reference: Online Etymology Dictionary, [thermometer](https://www.etymonline.com/word/thermometer): Greek thermos "hot" + metron "measure".
+
+## thermostat
+
+- Record: `thermo|stat` = thermo- + stat; literal "heat + stand"; definition "a switch that keeps a room at a set temperature"
+- Reference: Online Etymology Dictionary, [thermostat](https://www.etymonline.com/word/thermostat): thermo- "temperature, heat" + -stat "device for stabilizing or regulating".
+
+## tradition
+
+- Record: `tra|dit|ion` = trans- + dit + -ion; literal "across + give + act of"; definition "something people have done for a long time and pass on"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. tradicioun, L. traditio, from tradere to give up, transmit. See Treason, Traitor.
+
+## trajectory
+
+- Record: `tra|ject|ory` = trans- + ject + -ory; literal "across + throw + relating to"; definition "the curved path of something moving through the air"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *traject*): L. trajectus, p. p. of trajicere to throw across; trans across + jacere to throw. See Jet a shooting forth.
+
+## transcribe
+
+- Record: `tran|scribe` = trans- + scrib; literal "across + write"; definition "to write down spoken words"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. transcribere, transcriptum; trans across, over + scribere to write. See Scribe.
+
+## transit
+
+- Record: `trans|it` = trans- + it; literal "across + go"; definition "the act of moving people or things from place to place"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. transitus, from transire to go over: cf. F. transit. See Transient.
+
+## transition
+
+- Record: `trans|it|ion` = trans- + it + -ion; literal "across + go + act of"; definition "a change from one state to another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. transitio: cf. F. transition. See Transient.
+
+## translate
+
+- Record: `trans|late` = trans- + lat; literal "across + carry"; definition "to change words from one language into another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): f. translatus, used as p. p. of transferre to transfer, but from a different root. See Trans-, and Tolerate, and cf. Translation.
+
+## translation
+
+- Record: `trans|lat|ion` = trans- + lat + -ion; literal "across + carry + act of"; definition "words changed from one language into another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. translation, L. translatio a transferring, translation, version. See Translate, and cf. Tralation.
+
+## translator
+
+- Record: `trans|lat|or` = trans- + lat + -or; literal "across + carry + one who"; definition "a person who changes words from one language into another"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. translator: cf. F. translateur.
+
+## translucent
+
+- Record: `trans|luc|ent` = trans- + luc + -ent; literal "across + light + being"; definition "letting some light through, but not clear"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. translucens, -entis, p. pr. of translucere to shine through; trans across, through = lucere to shine. See Lucid.
+
+## transplant
+
+- Record: `trans|plant` = trans- + plant; literal "across + plant"; definition "to move a plant or body part to a new place"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. transplanter, L. transplantare; trans across, over + plantare to plant. See Plant.
+
+## tremor
+
+- Record: `trem|or` = trem + -or; literal "shake + that which"; definition "a small shaking movement"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L., from tremere to tremble. See Tremble, v.
+
+## triangle
+
+- Record: `tri|angle` = tri- + angul; literal "three + corner"; definition "a shape with three sides and three corners"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. triangulum, fr. triangulus triangular; tri- (see Tri-) + angulus angle: cf. F. triangle. See Angle a corner.
+
+## triangular
+
+- Record: `tri|angul|ar` = tri- + angul + -al; literal "three + corner + relating to"; definition "shaped like a triangle"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. triangularis: cf. F. triangulaire.
+
+## tricycle
+
+- Record: `tri|cycle` = tri- + cycl; literal "three + wheel"; definition "a vehicle with three wheels that you pedal"
+- Reference: Webster's Revised Unabridged Dictionary (1913): Pref. tri- + cycle as inbicycle.
+
+## trident
+
+- Record: `tri|dent` = tri- + dent; literal "three + tooth"; definition "a spear with three points"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. tridens, -entis; tri- (see Tri-) + dens tooth: cf. F. trident. See Tooth.
+
+## trivial
+
+- Record: `tri|vi|al` = tri- + via + -al; literal "three + road + relating to"; definition "not important"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. trivialis, properly, that is in, or belongs to, the crossroads or public streets; hence, that may be found everywhere, common, fr. trivium a place where three roads meet, a crossroad, ...
+
+## unclear
+
+- Record: `un|clear` = un- + clar; literal "not + clear"; definition "hard to see or understand"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *clear*): OE. cler, cleer, OF. cler, F. clair, fr.L. clarus, clear, broght, loud, distinct, renownwd; perh. akin to L. clamare to call, E. claim. Cf. Chanticleer, Clairvoyant, Claret, Clarufy.
+
+## uncover
+
+- Record: `un|cover` = un- + cover; literal "opposite of + cover"; definition "to take the cover off, or to find out a secret"
+- Reference: Webster's Revised Unabridged Dictionary (1913): 1st pref. un- + cover.
+
+## unicycle
+
+- Record: `uni|cycle` = uni- + cycl; literal "one + wheel"; definition "a vehicle with one wheel that you pedal"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *cycle*): F. ycle, LL. cyclus, fr. Gr. cakra wheel, circle. See Wheel.
+
+## uniform
+
+- Record: `uni|form` = uni- + form; literal "one + shape"; definition "special clothes worn by all the members of a group"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. uniformis; unus one + forma from: cf. F. uniforme.
+
+## unison
+
+- Record: `uni|son` = uni- + son; literal "one + sound"; definition "saying or doing something together at the same time"
+- Reference: Webster's Revised Unabridged Dictionary (1913): LL. unisonus having the same sound; L. unus one + sonus a sound: cf. F. unisson, It. unisono. See One, and Sound a noise.
+
+## universal
+
+- Record: `uni|vers|al` = uni- + vert + -al; literal "one + turn + relating to"; definition "true for or shared by everyone everywhere"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. universalis: cf. F. universel, OF. also universal. See Universe.
+
+## universe
+
+- Record: `uni|verse` = uni- + vert; literal "one + turn"; definition "everything that exists, including all stars and planets"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. universum, from universus universal; unus one + vertere, versum, to turn, that is, turned into one, combined into one whole; cf. F. univers. See One, and Verse.
+
+## unjust
+
+- Record: `un|just` = un- + just; literal "not + right"; definition "not fair or right"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *just*): F. juste, L. justus, fr. jus right, law, justice; orig., that which is fitting; akin to Skr. yu to join. Cf. Injury, Judge, Jury, Giusto.
+
+## unreal
+
+- Record: `un|real` = un- + real; literal "not + true"; definition "so strange that it does not seem real"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *real*): Sp., fr. real royal, L. regalis. See Regal, and cf. Ree a coin.
+
+## unusual
+
+- Record: `un|us|ual` = un- + us + -al; literal "not + use + relating to"; definition "not common or ordinary"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *usual*): L. usualis, from usus use: cf. F. usuel. See Use, n.
+
+## usage
+
+- Record: `us|age` = us + -age; literal "use + result of"; definition "the way something is used, or how much"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F. usage, LL. usaticum. See Use.
+
+## useful
+
+- Record: `use|ful` = us + -ful; literal "use + full of"; definition "helping you do or get something"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *use*): OE. us use, usage, L. usus, from uti, p. p. usus, to use. See Use, v. t.
+
+## useless
+
+- Record: `use|less` = us + -less; literal "use + without"; definition "not helping at all"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *use*): OE. us use, usage, L. usus, from uti, p. p. usus, to use. See Use, v. t.
+
+## usual
+
+- Record: `us|ual` = us + -al; literal "use + relating to"; definition "happening most of the time"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. usualis, from usus use: cf. F. usuel. See Use, n.
+
+## vacuum
+
+- Record: `vacu|um` = vac + -um; literal "empty + thing"; definition "a space with nothing in it, not even air"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L., fr. vacuus empty. See Vacuous.
+
+## variable
+
+- Record: `vari|able` = var + -able; literal "change + able to be"; definition "likely to change, or something that can change"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. variabilis: cf. F. variable.
+
+## variation
+
+- Record: `vari|ation` = var + -ion; literal "change + act of"; definition "a slightly different form of something"
+- Reference: Webster's Revised Unabridged Dictionary (1913): OE. variatioun, F. variation, L. variatio. See Vary.
+
+## variety
+
+- Record: `vari|ety` = var + -ity; literal "different + state of"; definition "a number of different kinds of things"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. varietas: cf. F. variété. See Various.
+
+## various
+
+- Record: `vari|ous` = var + -ous; literal "different + having"; definition "several different"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *vair*): F. vair, from OF. vair, a., L. varius various, variegated. See Various, and cf. Menivel.
+
+## vertical
+
+- Record: `vert|ical` = vert + -al; literal "turn + relating to"; definition "going straight up and down"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *vertex*): L. vertex, -icis, a whirl, top of the head, top, summit, from vertere to turn. See Verse, and cf. Vortex.
+
+## violation
+
+- Record: `viol|ation` = viol + -ion; literal "harm + act of"; definition "the breaking of a rule or law"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. violatio: cf. F. violation.
+
+## violence
+
+- Record: `viol|ence` = viol + -ence; literal "force + state of"; definition "the use of force to hurt others"
+- Reference: Webster's Revised Unabridged Dictionary (1913): F., fr. L. violentia. See Violent.
+
+## violent
+
+- Record: `viol|ent` = viol + -ent; literal "force + being"; definition "using force to hurt others, or very strong"
+- Reference: Webster's Revised Unabridged Dictionary (1913) (entry *viol*): F. viole; cf. Pr. viola, viula, Sp., Pg., & It. viola, LL. vitula; of uncertain origin; perhaps from L. vitulari to celebrate a festival, keep holiday, be joyful, perhaps originally, to ...
+
+## visual
+
+- Record: `vis|ual` = vid + -al; literal "see + relating to"; definition "to do with sight"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. visualis, from visus a seeing, sight: cf. F. visuel. See Vision.
+
+## vocation
+
+- Record: `voc|ation` = voc + -ion; literal "call + act of"; definition "the work a person feels called to do"
+- Reference: Webster's Revised Unabridged Dictionary (1913): L. vocatio a bidding, invitation, fr. vocare to call, fr. vox, vocis, voice: cf. F. vocation. See Vocal.
+
 ## Quarantined
 
 Words held back from teaching modes, with the reason.
@@ -3137,17 +5769,13 @@ Words held back from teaching modes, with the reason.
 - visitor — *visit* + *-or*, from Latin *vīsitō*, frequentative of *vīsō*; same unresolved *vīsō*/*videō* conflict as *advise*; definition corrected ([Wiktionary](https://en.wiktionary.org/wiki/visit))
 - interference — not a *ferō* ("carry") word: from *interfere*, from Old French *entreferir*, *entre-* + *ferir* "to hit, to strike", from Latin *feriō*; no `strike` stem exists ([Wiktionary](https://en.wiktionary.org/wiki/interfere))
 - factory — the English entry gives "probably *factor* + *-y*", so the recorded `-ory` suffix is not supported (Latin *factōrium* "oil press" is only a comparison); definition corrected to "a building where goods are made" ([Wiktionary](https://en.wiktionary.org/wiki/factory))
-- tendency — from Medieval Latin *tendentia* (from *tendēns*, *tendō*), but the English ending is *-ency*, and the recorded `-ence` suffix is not supported by the source; definition corrected to "a habit of acting or happening in a particular way" ([Wiktionary](https://en.wiktionary.org/wiki/tendency))
-- comply — not a *plicō* ("fold") word: from Latin *complēre* "to fill up, complete" (*con-* + *pleō*), via Italian/Catalan/Spanish; no `fill` stem exists ([Wiktionary](https://en.wiktionary.org/wiki/comply))
-- supply — not a *plicō* ("fold") word: from Latin *suppleō* "to fill up, make full, complete, supply" (*sub-* + *pleō*); the Middle English spelling was later modified ([Wiktionary](https://en.wiktionary.org/wiki/supply))
 - complex — from Latin *complector* (*com-* + *plectō* "to weave, braid"), a different verb from *plicō* "fold" though from the same root; held back for consistency with other sister-verb cases ([Wiktionary](https://en.wiktionary.org/wiki/complex))
-- currency — from Medieval Latin *currentia* (*currēns* + *-ia*), *current* + *-cy*; as with *tendency*, the recorded `-ence` suffix does not represent the English *-ency* ending; definition corrected to "the money used in a country" ([Wiktionary](https://en.wiktionary.org/wiki/currency))
 - intercourse — the decomposition is sound (*intercursus*, "running between"), but the main modern sense is sexual, which doesn't suit a kids' game ([Wiktionary](https://en.wiktionary.org/wiki/intercourse))
 - victory — the English entry gives *victor* + *-y* and the Latin gives *victōria* = *victor* + *-ia*; neither supports the recorded `-ory` ("place for; relating to") suffix, matching the *factory* case; definition corrected to "the act of winning a battle or contest" ([Wiktionary](https://en.wiktionary.org/wiki/victory))
 - refuse — origin disputed in the source: Vulgar Latin *\*refūsāre*, either a blend of *refūtāre* and *recūsāre* or from *refūsus*, past participle of *refundere* "to pour back"; the `fus` (pour) mapping is unresolved ([Wiktionary](https://en.wiktionary.org/wiki/refuse))
 - pervert — the decomposition is sound (*pervertō*, *per-* + *vertō*), but the common modern noun sense doesn't suit a kids' game ([Wiktionary](https://en.wiktionary.org/wiki/pervert))
 - tribal — from Latin *tribālis* (*tribus* "tribe" + *-ālis*); the `trib` tile is taught as "give, pay" (from *tribuō*), which misstates the meaning of *tribal*; definition corrected to "relating to a tribe" ([Wiktionary](https://en.wiktionary.org/wiki/tribal))
-- emergency — from Medieval Latin *emergentia* (*emergens*, from *emergo*), *emergent* + *-cy*; as with *tendency* and *currency*, the recorded `-ence` suffix does not represent the English *-ency* ending; definition corrected to "a sudden, dangerous situation that needs quick action" ([Wiktionary](https://en.wiktionary.org/wiki/emergency))
-- gratitude — from Medieval Latin *grātitūdō*; the sources give a *-tūdō*/*-itude* ending, not the recorded `-ude` suffix; definition corrected to "a feeling of being thankful" ([Wiktionary](https://en.wiktionary.org/wiki/gratitude))
-- solitude — *sole* + *-itude* (Latin *sōlitūdō* = *sōlus* + *-tūdō*); the recorded `-ude` suffix is not supported; definition corrected to "the state of being alone" ([Wiktionary](https://en.wiktionary.org/wiki/solitude))
 - resemblance — the ancestry *re-* + Old French *sembler* (< Late Latin *similāre*) is supported, but the sources do not establish the sense of *re-* here, so the literal "like back" is unsupported; definition corrected to "the way two things look or seem alike" ([Wiktionary](https://en.wiktionary.org/wiki/resemble))
+- torture — the split is sound (*tort* "twist"), but cruelty as a vocabulary item doesn't suit a kids' game; held back 2026-12-27
+- revolver — the split is sound, but it names a handgun; *revolve* teaches the same parts instead; held back 2026-12-27
+- corporal — a child meets the army rank first, which is a different word (from Italian *capo* "head"), so the "body" reading would mislead; held back 2026-12-27
