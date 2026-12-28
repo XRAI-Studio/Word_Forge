@@ -229,13 +229,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-
 .piece:last-child .face{padding-right:14px;border-radius:0 14px 14px 0}
 .piece:only-child .face{border-radius:14px}
 .piece .face span{grid-area:1/1}
-.piece .was{animation:fadeout .3s .95s both}
+.piece .was{opacity:0;animation:fadeout .3s .95s both}
 .piece .now{animation:fadein .35s 1.05s both}
 .piece-prefix .face{background:var(--sun);color:var(--ink)}
 .piece-stem .face{background:var(--surface);color:var(--surface-text)}
 .piece-suffix .face{background:var(--grape);color:var(--ink)}
 .piece .gloss{padding:8px 4px 0;font-size:16px;line-height:1.25;text-align:center;max-width:150px;overflow-wrap:break-word}
-.hammer{position:absolute;left:50%;top:-34px;font-size:46px;transform-origin:80% 80%;animation:strike .6s ease-in both;pointer-events:none}
+/* .was and .hammer rest invisible, so with reduced motion only the finished word shows. */
+.hammer{opacity:0;position:absolute;left:50%;top:-34px;font-size:46px;transform-origin:80% 80%;animation:strike .6s ease-in both;pointer-events:none}
 @keyframes join{from{margin-inline:12px}to{margin-inline:0}}
 @keyframes fadeout{from{opacity:1}to{opacity:0}}
 @keyframes fadein{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
@@ -2249,6 +2250,7 @@ function nextRound(){
    counts as seen once it is graded. The list is kept per learner on this device; it is a
    convenience, not progress, so a failed read or write only means an earlier repeat. */
 const seenWords={forge:null,decode:null};
+const lastWord={forge:null,decode:null}; // only so the first word of a new pass is not the one just graded
 const seenKey=m=>"wordforge:seen:"+m+":"+LEARNER;
 function seenIn(m){
   if(!seenWords[m]){
@@ -2260,11 +2262,14 @@ function seenIn(m){
 }
 function markSeen(m,word){
   const seen=seenIn(m);
-  seen.add(word);
-  if(!TEACH_WORDS.some(w=>!seen.has(w[0]))){ seen.clear(); seen.add(word); } // all done: start over, but not with this word
+  seen.add(word); lastWord[m]=word;
+  if(!TEACH_WORDS.some(w=>!seen.has(w[0]))) seen.clear(); // all done: every word is back in the deck
   try{ if(LEARNER) localStorage.setItem(seenKey(m),JSON.stringify([...seen])); }catch(e){}
 }
-function dealWord(m){ return pick(TEACH_WORDS.filter(w=>!seenIn(m).has(w[0]))); }
+function dealWord(m){
+  const left=TEACH_WORDS.filter(w=>!seenIn(m).has(w[0])), fresh=left.filter(w=>w[0]!==lastWord[m]);
+  return pick(fresh.length?fresh:left);
+}
 
 /* ============ HOW A WORD IS BUILT ============ */
 /* The parts of a word in reading order: { type, key, meaning, gloss, piece }, where gloss is

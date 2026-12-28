@@ -530,6 +530,8 @@ async function phonePass(browser: Awaited<ReturnType<typeof chromium.launch>>, b
       await sizes(".menu-card", 16, 44, "menu");
       await shot("menu");
       await page.locator("#menu-forge").click();
+      // A word with several parts: a single-part word has no "Part 1 of 3" line.
+      await page.evaluate(() => (window as unknown as Win).renderForge!(TEACH_WORDS.find((x) => x[0] === "acceptable")!));
       await noOverflow("forge");
       await sizes(".menu-btn", 16, 44, "menu button");
       await sizes(".tile", 16, 44, "forge tiles");
@@ -592,6 +594,20 @@ async function phonePass(browser: Awaited<ReturnType<typeof chromium.launch>>, b
       await sizes(".how dt", 13, null, "how the word is built, labels");
       await noOverflow("forged word");
       await shot("forge-done");
+      // With reduced motion the animations never run: the finished word must already read right.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      const still = await page.evaluate(() => {
+        answered = false;
+        const g = window as unknown as Win;
+        g.renderForge!(TEACH_WORDS.find((x) => x[0] === "acceptable")!);
+        for (const p of current.parts) forgePicks[p.type] = p.key;
+        g.checkForge!();
+        const seen = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].filter((e) => getComputedStyle(e).opacity !== "0").map((e) => e.textContent);
+        return { word: seen(".forged .face span").join(""), hammer: seen(".hammer").length };
+      });
+      expectEq(still.word, "acceptable", `${theme} reduced motion: only the real spelling shows`);
+      expectEq(still.hammer, 0, `${theme} reduced motion: no hammer left over the word`);
+      await page.emulateMedia({ reducedMotion: null });
 
       // Decode: answer choices and the big word, for every word in the data.
       await page.evaluate(() => (window as unknown as Win).setMode!("decode"));
@@ -814,6 +830,14 @@ async function gameInDevelopmentMode() {
     expectEq(kept["wordforge:progress"], undefined, "nothing under the legacy key");
     log(`dev: tile save "4 words forged · 1 of 18 stories"; local progress in this session's own entry (wordforge:sync:dev:<session>)`);
 
+    // Story cards (one per three correct answers) open ~0.9 s after the answer and cover the
+    // page; they are closed before the page is clicked again.
+    const closeStories = async () => {
+      await page.waitForTimeout(1200);
+      await page.evaluate(() => document.querySelectorAll(".story-overlay").forEach((o) => o.remove()));
+    };
+    await closeStories();
+
     // A wrong forge is graded once, from the parts as struck: no award, no progress, and the
     // correction shown afterwards never reaches the answer log. More strikes change nothing.
     const missed = await page.evaluate(() => {
@@ -856,12 +880,6 @@ async function gameInDevelopmentMode() {
     log('dev: seduce reads "to lead aside" and is not taught');
 
     // Decode: a correct answer shows uplifting praise from the list, never the same twice running.
-    // Story cards (one per three correct answers) open ~0.9 s after the answer and cover the
-    // page; they are closed around this check.
-    const closeStories = async () => {
-      await page.waitForTimeout(1200);
-      await page.evaluate(() => document.querySelectorAll(".story-overlay").forEach((o) => o.remove()));
-    };
     await closeStories();
     await page.evaluate(() => (window as unknown as Win).setMode!("decode"));
     const praiseList = await page.evaluate(() => PRAISE);
